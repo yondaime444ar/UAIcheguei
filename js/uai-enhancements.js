@@ -63,11 +63,16 @@ $("#uai-confirm-order").addEventListener("click",()=>{const name=$('input[name="
 function confirmation(){if(!location.pathname.endsWith("/confirmado.html"))return;const o=read(STORE.lastOrder,null),p=$("#confirmacao-texto");if(o&&p){p.textContent="Pedido "+o.id+" salvo nesta demonstração para "+o.name+". Itens: "+o.items.map(x=>x.name+" × "+x.qty).join(", ")+". Total ilustrativo: "+money(o.totalCents)+". Forma escolhida: "+o.method+".";const n=$(".uai-nota");if(n)n.textContent="Este pedido existe apenas neste navegador. Nenhuma loja recebeu o pedido e nenhum pagamento ou entrega foi realizado."}}
 function orders(){if(!location.pathname.endsWith("/pedidos.html"))return;const list=$(".cp-lista"),data=read(STORE.orders,[]);if(!list||!Array.isArray(data)||!data.length)return;const old=list.innerHTML;list.innerHTML=data.map(o=>'<article class="cp-pedido"><div class="cp-pedido-corpo"><div class="cp-pedido-linha"><span class="cp-numero">PEDIDO '+esc(o.id)+'</span><span class="cp-status preparo">Demonstração local</span></div><h3>Pedido salvo neste navegador</h3><p>'+o.items.map(x=>esc(x.name)+" × "+x.qty).join(", ")+'</p><div class="cp-pedido-meta"><span>'+new Date(o.createdAt).toLocaleString("pt-BR")+'</span><strong>'+money(o.totalCents)+'</strong></div></div></article>').join("")+old}
 function chartPanel(anchor,id,title,description,labels,values,type="line"){
-if(!anchor||!window.Chart||$(".uai-chart-panel",anchor.parentElement))return;
+if(!anchor||$(".uai-chart-panel",anchor.parentElement))return;
 const panel=document.createElement("section");panel.className="uai-chart-panel";
 panel.innerHTML='<h2>'+esc(title)+'</h2><p>'+esc(description)+'</p><div class="uai-chart-wrap"><canvas id="'+esc(id)+'" aria-label="'+esc(title)+'"></canvas></div>';
 anchor.insertAdjacentElement("afterend",panel);
-new Chart($("#"+id),{type,data:{labels,datasets:[{label:"Dados de demonstração",data:values,borderColor:"#FF6B00",backgroundColor:type==="line"?"rgba(255,107,0,.14)":"rgba(255,107,0,.72)",fill:type==="line",tension:.35,pointRadius:3,borderRadius:7}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+const canvas=$("#"+id);
+if(window.Chart){
+new Chart(canvas,{type,data:{labels,datasets:[{label:"Dados de demonstração",data:values,borderColor:"#FF6B00",backgroundColor:type==="line"?"rgba(255,107,0,.14)":"rgba(255,107,0,.72)",fill:type==="line",tension:.35,pointRadius:3,borderRadius:7}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+return;
+}
+const draw=()=>{const ctx=canvas.getContext("2d");if(!ctx)return;const w=canvas.clientWidth||600,h=canvas.clientHeight||260,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);const max=Math.max(1,...values)*1.2,left=34,bottom=30,top=12,right=12,step=(w-left-right)/Math.max(1,values.length-1);ctx.font="11px Poppins, sans-serif";ctx.fillStyle="#667085";ctx.strokeStyle="#e7e9ed";ctx.lineWidth=1;for(let n=0;n<4;n++){const y=top+(h-top-bottom)*n/3;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke()}ctx.strokeStyle="#FF6B00";ctx.fillStyle="#FF6B00";ctx.lineWidth=3;ctx.beginPath();values.forEach((v,i)=>{const x=left+step*i,y=top+(h-top-bottom)*(1-v/max);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();values.forEach((v,i)=>{const x=left+step*i,y=top+(h-top-bottom)*(1-v/max);ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();ctx.fillStyle="#667085";ctx.fillText(labels[i]||"",x-10,h-8);ctx.fillStyle="#FF6B00"})};draw();if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas.parentElement);
 }
 function adminChart(){
 if(!window.Chart)return;
