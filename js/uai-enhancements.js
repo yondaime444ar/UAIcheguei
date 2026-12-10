@@ -94,13 +94,13 @@ const icons=[
 ['.adm-nav a[data-aba="cupons"]','ticket'],['.adm-nav a[data-aba="relatorios"]','chart-no-axes-combined'],
 ['.adm-nav a[data-aba="permissoes"]','settings']
 ];
-icons.forEach(([selector,name])=>$(selector).forEach(link=>{
+icons.forEach(([selector,name])=>$$(selector).forEach(link=>{
 if(!$('i[data-lucide]',link)){const icon=document.createElement("i");icon.setAttribute("data-lucide",name);icon.setAttribute("aria-hidden","true");icon.className="uai-inline-icon";link.insertBefore(icon,link.firstChild)}
 }));
 window.lucide?.createIcons?.();
 }
 function setupProductCardActions(){
-$(".produto-categoria,.card-produto.card-link").forEach(card=>{
+$$(".produto-categoria,.card-produto.card-link").forEach(card=>{
 let shell=card.parentElement?.classList.contains("uai-product-wrap")?card.parentElement:null;
 if(!shell){shell=document.createElement("div");shell.className="uai-product-wrap";card.parentNode.insertBefore(shell,card);shell.appendChild(card)}
 const name=$("h2,h3",card)?.textContent.trim();if(!name)return;
@@ -122,7 +122,7 @@ actions.append(add,favorite);shell.appendChild(actions);
 });
 }
 function setupCatalogControls(){
-$(".grade-promocoes,.grade-restaurantes-fixa,.grade-produtos,.grade-destaques-fixa").forEach(grid=>{
+$$(".grade-promocoes,.grade-restaurantes-fixa,.grade-produtos,.grade-destaques-fixa").forEach(grid=>{
 if(grid.dataset.uaiCatalogReady)return;grid.dataset.uaiCatalogReady="true";
 const parent=grid.parentElement,cards=Array.from(grid.children);
 cards.forEach((card,i)=>{
@@ -141,7 +141,7 @@ const select=document.createElement("select");select.setAttribute("aria-label","
 select.innerHTML='<option value="default">Ordenar: recomendados</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome: A a Z</option>';
 controls.appendChild(select);toolbar.append(chips,controls);parent.insertBefore(toolbar,grid);
 const applyCategory=category=>{
-$("button",chips).forEach(button=>{const active=button.dataset.filter===category;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
+$$("button",chips).forEach(button=>{const active=button.dataset.filter===category;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
 shells().forEach(node=>{node.hidden=category!=="all"&&node.dataset.uaiCategory!==category});
 const api=grid._uaiEmbla;if(api)api.reInit();
 };
@@ -160,8 +160,8 @@ if(grid._uaiEmbla)grid._uaiEmbla.reInit();
 });
 }
 function setupCarousels(){
-const views=[];$(".uai-embla-viewport").forEach(view=>views.push(view));
-$(".grade-promocoes,.grade-restaurantes-fixa,.grade-produtos,.grade-destaques-fixa").forEach(grid=>{
+const views=[];$$(".uai-embla-viewport").forEach(view=>views.push(view));
+$$(".grade-promocoes,.grade-restaurantes-fixa,.grade-produtos,.grade-destaques-fixa").forEach(grid=>{
 if(grid.parentElement?.classList.contains("uai-embla-viewport"))return;
 const viewport=document.createElement("div");viewport.className="uai-embla-viewport uai-catalog-carousel";
 grid.parentNode.insertBefore(viewport,grid);viewport.appendChild(grid);grid.classList.add("uai-embla-container");
