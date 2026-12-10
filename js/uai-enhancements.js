@@ -106,7 +106,7 @@ if(!shell){shell=document.createElement("div");shell.className="uai-product-wrap
 const name=$("h2,h3",card)?.textContent.trim();if(!name)return;
 const price=parseMoney($(".valores strong",card)?.textContent||$("strong",card)?.textContent);
 const match=PRODUCTS.find(item=>norm(item.name)===norm(name));
-const category=$(".mini-label",card)?.textContent.trim()||match?.category||"Cardápio";
+const label=$(".mini-label",card)?.textContent.trim();const category=!label||label.toUpperCase()==="CARDÁPIO"?match?.category||"Cardápio":label;
 const image=$("img",card)?.getAttribute("src")||match?.image||"../img/logo.png";
 const product={id:match?.id||slug(name),name,category,priceCents:price||match?.price||0,image,href:card.getAttribute("href")||match?.href||"ofertas.html"};
 shell.dataset.uaiName=name;shell.dataset.uaiCategory=category;shell.dataset.uaiPrice=String(product.priceCents);

@@ -17,3 +17,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 body.uai-dark{background:#101817!important;color:#e7efeb!important}body.uai-dark .cliente-cabecalho,body.uai-dark .cabecalho{background:#172321!important;border-color:#2d3d38!important}body.uai-dark .cliente-marca,body.uai-dark .marca,body.uai-dark .cliente-acoes a,body.uai-dark .cliente-menu a{color:#e7efeb!important}body.uai-dark .cliente-busca{background:#20302b!important;border-color:#3b5148!important}body.uai-dark .explorar-novo,body.uai-dark .cp-pagina,body.uai-dark .uai-app,body.uai-dark .pagina-conta{color:#e7efeb}body.uai-dark .card-produto,body.uai-dark .card-restaurante,body.uai-dark .cp-painel,body.uai-dark .uai-card,body.uai-dark .adm-box,body.uai-dark .rp-card,body.uai-dark .uai-search-results,body.uai-dark .uai-search-card,body.uai-dark .uai-cart-empty,body.uai-dark .uai-chart-panel{background:#182421!important;border-color:#34443e!important;color:#e7efeb!important}body.uai-dark input,body.uai-dark textarea,body.uai-dark select{background:#17231f;color:#eef4f0;border-color:#3b5148}body.uai-dark .uai-theme-toggle,body.uai-dark .uai-qty{background:#20302b;color:#eef4f0;border-color:#3b5148}
 @media(max-width:760px){.uai-search-grid{grid-template-columns:1fr}.uai-search-card img{width:64px;height:60px}.uai-cart-tools{gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.uai-inline-icon{display:inline-block;width:15px;height:15px;vertical-align:-3px;margin-right:6px;flex:0 0 auto}
+.uai-product-wrap{position:relative;min-width:0;display:flex;flex-direction:column}
+.uai-product-wrap>[class*="card-"],.uai-product-wrap>.produto-categoria{width:100%;height:100%}
+.uai-card-actions{display:flex;align-items:center;gap:8px;margin-top:9px}
+.uai-quick-add{flex:1;min-height:37px;padding:8px 12px;border:0;border-radius:10px;background:#FF6B00;color:#fff;font-size:12px;font-weight:800;cursor:pointer;transition:filter .2s,transform .2s}
+.uai-quick-add:hover{filter:brightness(.94);transform:translateY(-1px)}
+.uai-favorite{width:38px;height:37px;border:1px solid #f0d9c9;border-radius:10px;background:#fff;color:#e15800;font-size:22px;line-height:1;cursor:pointer}
+.uai-favorite[aria-pressed="true"]{background:#fff0e5;border-color:#FF6B00}
+.uai-filter-toolbar{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap;margin:0 0 16px}
+.uai-filter-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.uai-filter-chip{padding:8px 12px;border:1px solid #e3e9e5;border-radius:999px;background:#fff;color:#34423d;font-size:11px;font-weight:800;cursor:pointer}
+.uai-filter-chip:hover,.uai-filter-chip.is-active{border-color:#FF6B00;background:#fff0e5;color:#b84b00}
+.uai-filter-sort select{min-height:36px;padding:7px 11px;border:1px solid #e3e9e5;border-radius:10px;background:#fff;color:#26352f;font-size:11px}
+.uai-embla-viewport{width:100%;overflow:hidden}
+.uai-embla-container{display:flex!important;gap:15px;touch-action:pan-y pinch-zoom}
+.uai-embla-container>.uai-product-wrap,.uai-embla-container>.card-produto,.uai-embla-container>.card-restaurante{flex:0 0 calc(25% - 12px);min-width:0}
+.uai-embla-container>.uai-product-wrap[hidden]{display:none!important}
+.uai-carousel-controls{display:flex;justify-content:flex-end;gap:8px;margin-top:13px}
+.uai-carousel-controls button{width:36px;height:36px;border:1px solid #e3e9e5;border-radius:50%;background:#fff;color:#112221;font-size:21px;cursor:pointer}
+.uai-carousel-controls button:hover{border-color:#FF6B00;color:#FF6B00}
+.uai-catalog-carousel{margin:0}
+body.uai-dark .uai-filter-chip,body.uai-dark .uai-filter-sort select,body.uai-dark .uai-favorite,body.uai-dark .uai-carousel-controls button{background:#20302b;color:#e8f0ec;border-color:#3b5148}
+body.uai-dark .uai-filter-chip.is-active{background:#4a2a19;border-color:#FF6B00;color:#ffc39d}
+body.uai-dark .uai-quick-add{background:#FF6B00;color:#fff}
+@media(max-width:900px){.uai-embla-container>.uai-product-wrap,.uai-embla-container>.card-produto,.uai-embla-container>.card-restaurante{flex-basis:calc(33.333% - 10px)}}
+@media(max-width:620px){.uai-filter-toolbar{align-items:flex-start}.uai-filter-chips{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}.uai-filter-chip{flex:0 0 auto}.uai-filter-sort{width:100%}.uai-filter-sort select{width:100%}.uai-embla-container>.uai-product-wrap,.uai-embla-container>.card-produto,.uai-embla-container>.card-restaurante{flex-basis:82%}}
