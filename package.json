@@ -1,0 +1,12 @@
+{
+  "name": "uaicheguei",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma acadêmica de delivery - UAIcheguei",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
