@@ -94,7 +94,7 @@ const icons=[
 ['.adm-nav a[data-aba="cupons"]','ticket'],['.adm-nav a[data-aba="relatorios"]','chart-no-axes-combined'],
 ['.adm-nav a[data-aba="permissoes"]','settings']
 ];
-icons.forEach(([selector,name])=>$(selector)&&$(selector).forEach(link=>{
+icons.forEach(([selector,name])=>$(selector).forEach(link=>{
 if(!$('i[data-lucide]',link)){const icon=document.createElement("i");icon.setAttribute("data-lucide",name);icon.setAttribute("aria-hidden","true");icon.className="uai-inline-icon";link.insertBefore(icon,link.firstChild)}
 }));
 window.lucide?.createIcons?.();
@@ -122,7 +122,7 @@ actions.append(add,favorite);shell.appendChild(actions);
 });
 }
 function setupCatalogControls(){
-$(".grade-promocoes,.grade-restaurantes-fixa,.grade-produtos").forEach(grid=>{
+$(".grade-promocoes,.grade-restaurantes-fixa,.grade-produtos,.grade-destaques-fixa").forEach(grid=>{
 if(grid.dataset.uaiCatalogReady)return;grid.dataset.uaiCatalogReady="true";
 const parent=grid.parentElement,cards=Array.from(grid.children);
 cards.forEach((card,i)=>{
@@ -161,7 +161,7 @@ if(grid._uaiEmbla)grid._uaiEmbla.reInit();
 }
 function setupCarousels(){
 const views=[];$(".uai-embla-viewport").forEach(view=>views.push(view));
-$(".grade-promocoes,.grade-restaurantes-fixa,.grade-produtos").forEach(grid=>{
+$(".grade-promocoes,.grade-restaurantes-fixa,.grade-produtos,.grade-destaques-fixa").forEach(grid=>{
 if(grid.parentElement?.classList.contains("uai-embla-viewport"))return;
 const viewport=document.createElement("div");viewport.className="uai-embla-viewport uai-catalog-carousel";
 grid.parentNode.insertBefore(viewport,grid);viewport.appendChild(grid);grid.classList.add("uai-embla-container");
