@@ -120,3 +120,9 @@ table{max-width:100%;border-collapse:collapse}
  html{scroll-behavior:auto}
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* Protege o fluxo de confirmação e formulários com textos longos em telas estreitas. */
+.uai-app,.uai-app *{min-width:0}
+.uai-app .uai-acoes{display:flex;flex-wrap:wrap;gap:8px}
+.uai-app .uai-acoes>*{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){.uai-app .uai-acoes{flex-direction:column;align-items:stretch}.uai-app .uai-acoes>*{width:100%}}
