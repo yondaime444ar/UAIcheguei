@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="UAIcheguei">
+<rect x="3" y="3" width="58" height="58" rx="18" fill="#FF6B00"/>
+<path d="M32 11c-9.2 0-16.5 7.3-16.5 16.3 0 11.4 16.5 26.2 16.5 26.2s16.5-14.8 16.5-26.2C48.5 18.3 41.2 11 32 11Z" fill="#FFFFFF"/>
+<circle cx="32" cy="27.5" r="6.2" fill="#112221"/>
+<path d="m24.8 40.2 5 4.5 9.8-10" fill="none" stroke="#FF6B00" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
