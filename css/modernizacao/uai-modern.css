@@ -43,3 +43,97 @@ body.uai-dark .uai-filter-chip.is-active{background:#4a2a19;border-color:#FF6B00
 body.uai-dark .uai-quick-add{background:#FF6B00;color:#fff}
 @media(max-width:900px){.uai-embla-container>.uai-product-wrap,.uai-embla-container>.card-produto,.uai-embla-container>.card-restaurante{flex-basis:calc(33.333% - 10px)}}
 @media(max-width:620px){.uai-filter-toolbar{align-items:flex-start}.uai-filter-chips{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}.uai-filter-chip{flex:0 0 auto}.uai-filter-sort{width:100%}.uai-filter-sort select{width:100%}.uai-embla-container>.uai-product-wrap,.uai-embla-container>.card-produto,.uai-embla-container>.card-restaurante{flex-basis:82%}}
+
+/* Tema consistente para todas as áreas, inclusive a página inicial. */
+:root{color-scheme:light;--uai-page:#f6f8f7;--uai-surface:#fff;--uai-text:#112221;--uai-subtle:#65736f;--uai-border:#e5ebe8}
+html[data-tema="claro"]{color-scheme:light}
+html[data-tema="escuro"]{color-scheme:dark;--uai-page:#101817;--uai-surface:#182421;--uai-text:#e7efeb;--uai-subtle:#aabbb3;--uai-border:#34443e}
+html[data-tema="escuro"] body{background:var(--uai-page)!important;color:var(--uai-text)!important}
+html[data-tema="escuro"] :is(.uai-site-header,.cliente-cabecalho,.cabecalho,.cliente-menu,.adm-topbar,.ent-topo){background:#172321!important;color:var(--uai-text)!important;border-color:var(--uai-border)!important}
+html[data-tema="escuro"] :is(.uai-site-nav a,.uai-brand,.cliente-marca,.marca,.adm-brand,.ent-marca){color:var(--uai-text)!important}
+html[data-tema="escuro"] :is(.uai-category,.uai-home-product,.uai-search-results,.uai-search-card,.uai-home-cta,.card-produto,.card-restaurante,.categoria-cartao,.uai-card,.adm-box,.rp-card,.cp-painel,.uai-chart-panel){background:var(--uai-surface)!important;color:var(--uai-text)!important;border-color:var(--uai-border)!important}
+html[data-tema="escuro"] :is(.uai-home-heading p,.uai-home-product p,.uai-search-results>p,.uai-search-card small,.uai-demo-note,.uai-home-cta p){color:var(--uai-subtle)!important}
+html[data-tema="escuro"] .uai-home-cta{background:#26362f!important}
+html[data-tema="escuro"] .uai-site-button.light{background:#26362f;color:#f1f6f3}
+html[data-tema="escuro"] .uai-home-footer{background:#0b1211;color:#e7efeb}
+html[data-tema="escuro"] :is(input,textarea,select){background:#17231f!important;color:#eef4f0!important;border-color:#3b5148!important}
+html[data-tema="escuro"] :is(.uai-theme-toggle,.uai-qty,.uai-filter-chip,.uai-filter-sort select,.uai-carousel-controls button){background:#20302b;color:#eef4f0;border-color:#3b5148}
+html[data-tema="escuro"] .uai-filter-chip.is-active{background:#4a2a19;color:#ffc39d;border-color:#FF6B00}
+html[data-tema="escuro"] .uai-toast{background:#e7efeb;color:#112221}
+.botao-tema-uai{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:10000;display:grid;place-items:center;width:48px;height:48px;border:1px solid #ffffff35;border-radius:50%;background:#112221;color:#fff;box-shadow:0 8px 24px #0003;font-size:22px;line-height:1;cursor:pointer;transition:transform .2s,background .2s}
+.botao-tema-uai:hover{transform:translateY(-3px);background:#FF6B00}
+.botao-tema-uai:focus-visible{outline:3px solid #ff9d5b;outline-offset:3px}
+html[data-tema="escuro"] .botao-tema-uai{background:#f5f5f5;color:#112221;border-color:#52645c}
+html[data-tema="escuro"] .botao-tema-uai:hover{background:#FF6B00;color:#fff}
+.uai-brand img,.cliente-marca img,.adm-brand img,.ent-marca img,.rodape-logo img{width:44px;height:44px;object-fit:contain;transition:opacity .18s}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+img,video,svg,canvas,iframe{max-width:100%}
+main,section,header,footer,nav,article,aside,form{min-width:0}
+input,textarea,select,button{max-width:100%;font:inherit}
+table{max-width:100%;border-collapse:collapse}
+.table-responsive,.tabela-responsiva,.tabela-container,.adm-tabela-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.uai-chart-wrap{width:100%;min-width:0}
+@media(max-width:760px){
+ .uai-site-header{display:flex;flex-wrap:wrap;gap:10px;padding:12px 4%;position:relative}
+ .uai-site-nav{order:3;flex:1 0 100%;display:flex;gap:8px;overflow-x:auto;padding:5px 0;scrollbar-width:thin}
+ .uai-site-nav a{flex:0 0 auto;white-space:nowrap;padding:8px 10px}
+ .uai-site-actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:7px}
+ .uai-site-button{min-height:42px;padding:10px 12px}
+ .uai-hero{grid-template-columns:minmax(0,1fr)!important;width:92%;padding:25px 20px;gap:22px}
+ .uai-hero h1{font-size:clamp(34px,9vw,46px);letter-spacing:-1px}
+ .uai-hero-photo img{height:clamp(190px,55vw,260px)}
+ .uai-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .uai-home-section{width:92%}
+ .uai-home-heading{align-items:flex-start;flex-direction:column}
+ .uai-home-cta{align-items:flex-start;flex-direction:column}
+ .uai-home-product{flex-basis:82%}
+ .uai-search-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grade-promocoes,.grade-produtos,.produtos-grid,.grid-produtos,.restaurante-grid,.cliente-grid,.categoria-grid,.adm-cards-grid,.rp-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .cp-layout,.detalhe-layout,.adm-layout,.rp-layout,.ent-layout,.painel-layout,.form-layout{grid-template-columns:minmax(0,1fr)!important}
+ .cp-resumo{position:static!important}
+ .adm-topbar,.ent-topo,.rp-topo{flex-wrap:wrap;gap:12px}
+ .adm-nav,.ent-nav,.rp-atalhos{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .uai-chart-wrap{height:220px}
+ .uai-search-card{min-width:0}
+ .uai-search-card img{flex:0 0 58px;width:58px;height:58px}
+ .cp-produto,.cp-pedido,.adm-box,.rp-card{min-width:0;max-width:100%}
+}
+@media(max-width:430px){
+ .uai-site-header{padding-inline:4%}
+ .uai-brand{font-size:18px}
+ .uai-brand img{width:38px;height:38px}
+ .uai-site-actions{gap:6px}
+ .uai-site-button{font-size:11px;padding:9px 10px}
+ .uai-category-grid{gap:8px}
+ .uai-category{min-height:105px;padding:12px 7px}
+ .uai-home-product{flex-basis:88%}
+ .uai-search-grid{grid-template-columns:minmax(0,1fr)}
+ .grade-promocoes,.grade-produtos,.produtos-grid,.grid-produtos,.restaurante-grid,.cliente-grid,.categoria-grid,.adm-cards-grid,.rp-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .uai-chart-wrap{height:190px}
+ .botao-tema-uai{width:44px;height:44px;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .card-produto:hover,.card-restaurante:hover,.uai-home-product:hover,.uai-category:hover{transform:perspective(900px) rotateX(1deg) translateY(-3px);box-shadow:0 18px 38px #1122211c}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
+/* Protege o fluxo de confirmação e formulários com textos longos em telas estreitas. */
+.uai-app,.uai-app *{min-width:0}
+.uai-app .uai-acoes{display:flex;flex-wrap:wrap;gap:8px}
+.uai-app .uai-acoes>*{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){.uai-app .uai-acoes{flex-direction:column;align-items:stretch}.uai-app .uai-acoes>*{width:100%}}
+
+/* Ajuste específico do fluxo de confirmação em larguras estreitas. */
+@media(max-width:520px){
+ .uai-app{width:100%;max-width:100%;padding-inline:12px;overflow-x:clip}
+ .uai-app>.uai-card{width:100%!important;max-width:100%!important;margin:20px 0!important;padding:clamp(14px,4vw,24px)!important}
+ .uai-app :is(h1,h2,p,small,strong,a,span){overflow-wrap:anywhere;word-break:normal}
+ .uai-app .uai-acoes{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
+ .uai-app .uai-acoes .uai-botao{width:100%;min-width:0;white-space:normal;text-align:center;overflow-wrap:anywhere}
+ .rodape-uai,.rodape-uai *{min-width:0;max-width:100%}
+ .rodape-uai{overflow-x:clip}
+}

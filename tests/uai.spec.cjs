@@ -94,6 +94,51 @@ test("as 48 páginas internas carregam os recursos locais comuns", async () => {
   }
 });
 
+test("tema claro e escuro troca o logo e persiste após recarregar", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const logo = page.locator(".uai-brand img");
+  await expect(logo).toHaveAttribute("src", /logo-light\.svg$/);
+  await page.getByRole("button", { name: "Ativar tema escuro" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "escuro");
+  await expect(logo).toHaveAttribute("src", /logo-dark\.svg$/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "escuro");
+  await expect(logo).toHaveAttribute("src", /logo-dark\.svg$/);
+  await page.getByRole("button", { name: "Ativar tema claro" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "claro");
+  await expect(logo).toHaveAttribute("src", /logo-light\.svg$/);
+});
+
+test("páginas principais não criam rolagem horizontal em telas pequenas", async ({ page }) => {
+  const routes = ["/", "/paginas/cliente.html", "/paginas/ofertas.html", "/paginas/admin.html", "/paginas/restaurante.html", "/paginas/entregador.html"];
+  for (const width of [320, 360, 390, 430, 768]) {
+    await page.setViewportSize({ width, height: 850 });
+    for (const route of routes) {
+      await page.goto(route);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      expect(overflow, `${route} com overflow em ${width}px`).toBe(false);
+    }
+  }
+});
+
+
+test("todas as 48 páginas internas cabem em uma tela de celular", async ({ page }) => {
+  await page.route("https://cdn.jsdelivr.net/**", (route) => route.abort());
+  await page.setViewportSize({ width: 360, height: 800 });
+  const pagesDir = path.join(root, "paginas");
+  const pages = fs.readdirSync(pagesDir).filter((name) => name.endsWith(".html"));
+  expect(pages).toHaveLength(48);
+  for (const filename of pages) {
+    await page.goto(`/paginas/${filename}`, { waitUntil: "domcontentloaded" });
+    const dimensions = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.document, `${filename} ultrapassa 360px`).toBeLessThanOrEqual(dimensions.viewport + 1);
+  }
+});
+
 test("JavaScript principal não contém erro de sintaxe", () => {
   const { execFileSync } = require("node:child_process");
   execFileSync(process.execPath, ["--check", path.join(root, "js/uai-enhancements.js")]);
