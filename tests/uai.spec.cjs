@@ -94,6 +94,34 @@ test("as 48 páginas internas carregam os recursos locais comuns", async () => {
   }
 });
 
+test("tema claro e escuro troca o logo e persiste após recarregar", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const logo = page.locator(".uai-brand img");
+  await expect(logo).toHaveAttribute("src", /logo-light\.svg$/);
+  await page.getByRole("button", { name: "Ativar tema escuro" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "escuro");
+  await expect(logo).toHaveAttribute("src", /logo-dark\.svg$/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "escuro");
+  await expect(logo).toHaveAttribute("src", /logo-dark\.svg$/);
+  await page.getByRole("button", { name: "Ativar tema claro" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "claro");
+  await expect(logo).toHaveAttribute("src", /logo-light\.svg$/);
+});
+
+test("páginas principais não criam rolagem horizontal em telas pequenas", async ({ page }) => {
+  const routes = ["/", "/paginas/cliente.html", "/paginas/ofertas.html", "/paginas/admin.html", "/paginas/restaurante.html", "/paginas/entregador.html"];
+  for (const width of [320, 360, 390, 430, 768]) {
+    await page.setViewportSize({ width, height: 850 });
+    for (const route of routes) {
+      await page.goto(route);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      expect(overflow, `${route} com overflow em ${width}px`).toBe(false);
+    }
+  }
+});
+
 test("JavaScript principal não contém erro de sintaxe", () => {
   const { execFileSync } = require("node:child_process");
   execFileSync(process.execPath, ["--check", path.join(root, "js/uai-enhancements.js")]);
