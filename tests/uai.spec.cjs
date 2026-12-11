@@ -122,6 +122,23 @@ test("páginas principais não criam rolagem horizontal em telas pequenas", asyn
   }
 });
 
+
+test("todas as 48 páginas internas cabem em uma tela de celular", async ({ page }) => {
+  await page.route("https://cdn.jsdelivr.net/**", (route) => route.abort());
+  await page.setViewportSize({ width: 360, height: 800 });
+  const pagesDir = path.join(root, "paginas");
+  const pages = fs.readdirSync(pagesDir).filter((name) => name.endsWith(".html"));
+  expect(pages).toHaveLength(48);
+  for (const filename of pages) {
+    await page.goto(`/paginas/${filename}`, { waitUntil: "domcontentloaded" });
+    const dimensions = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.document, `${filename} ultrapassa 360px`).toBeLessThanOrEqual(dimensions.viewport + 1);
+  }
+});
+
 test("JavaScript principal não contém erro de sintaxe", () => {
   const { execFileSync } = require("node:child_process");
   execFileSync(process.execPath, ["--check", path.join(root, "js/uai-enhancements.js")]);
