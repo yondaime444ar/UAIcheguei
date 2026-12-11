@@ -46,7 +46,16 @@ const saveCart=v=>{write(STORE.cart,v);badges()};
 let toastTimer;
 function toast(message){let e=$("#uai-toast");if(!e){e=document.createElement("div");e.id="uai-toast";e.className="uai-toast";e.setAttribute("role","status");e.setAttribute("aria-live","polite");document.body.appendChild(e)}e.textContent=message;e.classList.add("is-visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("is-visible"),2500)}
 function badges(){const n=readCart().reduce((s,x)=>s+x.qty,0);$('a[href*="carrinho.html"]')&&$$('a[href*="carrinho.html"]').forEach(a=>{let b=$(".uai-cart-badge",a);if(!b){b=document.createElement("span");b.className="uai-cart-badge";b.setAttribute("aria-label","itens no carrinho");a.appendChild(b)}b.textContent=n;b.hidden=!n})}
-function theme(){if(read(STORE.theme,"light")==="dark")document.body.classList.add("uai-dark");const area=$(".cliente-acoes");if(area&&!$(".uai-theme-toggle",area)){const b=document.createElement("button");b.type="button";b.className="uai-theme-toggle";b.textContent=document.body.classList.contains("uai-dark")?"☀ Tema claro":"☾ Tema escuro";b.setAttribute("aria-label","Alternar tema claro e escuro");b.addEventListener("click",()=>{const dark=document.body.classList.toggle("uai-dark");write(STORE.theme,dark?"dark":"light");b.textContent=dark?"☀ Tema claro":"☾ Tema escuro"});area.appendChild(b)}}
+function theme(){
+const root=document.documentElement,stored=read(STORE.theme,null),prefersDark=window.matchMedia?.("(prefers-color-scheme: dark)")?.matches;
+const button=document.createElement("button");button.type="button";button.className="botao-tema-uai";button.title="Alternar tema claro e escuro";button.addEventListener("click",()=>apply(root.dataset.tema==="escuro"?"light":"dark",true));document.body.appendChild(button);
+function apply(mode,persist=false){
+const dark=mode==="dark";root.dataset.tema=dark?"escuro":"claro";root.style.colorScheme=dark?"dark":"light";document.body.classList.toggle("uai-dark",dark);
+$('img[src*="logo.png"],img[data-uai-logo]').forEach(img=>{const src=img.getAttribute("src")||"";if(!img.dataset.uaiLogoLight&&/logo\\.png/i.test(src)){img.dataset.uaiLogoLight=src.replace(/logo\\.png/i,"logo-light.svg");img.dataset.uaiLogoDark=src.replace(/logo\\.png/i,"logo-dark.svg")}const next=dark?img.dataset.uaiLogoDark:img.dataset.uaiLogoLight;if(next&&img.getAttribute("src")!==next)img.setAttribute("src",next)});
+button.innerHTML=dark?'<span aria-hidden="true">☀</span>':'<span aria-hidden="true">☾</span>';button.setAttribute("aria-label",dark?"Ativar tema claro":"Ativar tema escuro");button.setAttribute("aria-pressed",String(dark));if(persist)write(STORE.theme,mode);
+}
+apply(stored==="dark"||stored==="light"?stored:(prefersDark?"dark":"light"));
+}
 function search(){const form=$(".cliente-busca"),input=$('input[type="search"]',form||document);if(!form||!input)return;let panel=$(".uai-search-results");if(!panel){panel=document.createElement("section");panel.className="uai-search-results";panel.hidden=true;panel.setAttribute("aria-live","polite");panel.innerHTML='<h2>Resultados da busca</h2><p class="uai-search-count"></p><div class="uai-search-grid"></div>';const h=$(".cliente-cabecalho");if(h)h.insertAdjacentElement("afterend",panel);else document.body.insertBefore(panel,document.body.firstChild)}
 const items=PRODUCTS.slice();$$(".produto-categoria,.card-produto.card-link").forEach(card=>{const name=$("h2,h3",card)?.textContent.trim(),price=parseMoney($("strong",card)?.textContent),image=$("img",card)?.getAttribute("src"),href=card.getAttribute("href");if(name&&!items.some(p=>norm(p.name)===norm(name)))items.push({id:slug(name),name,category:"Cardápio",price,image:image||"../img/logo.png",href:href||"ofertas.html"})});
 let fuse=window.Fuse?new window.Fuse(items,{keys:["name","category","description"],threshold:.38,ignoreLocation:true,minMatchCharLength:2}):null;
@@ -75,7 +84,6 @@ return;
 const draw=()=>{const ctx=canvas.getContext("2d");if(!ctx)return;const w=canvas.clientWidth||600,h=canvas.clientHeight||260,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);const max=Math.max(1,...values)*1.2,left=34,bottom=30,top=12,right=12,step=(w-left-right)/Math.max(1,values.length-1);ctx.font="11px Poppins, sans-serif";ctx.fillStyle="#667085";ctx.strokeStyle="#e7e9ed";ctx.lineWidth=1;for(let n=0;n<4;n++){const y=top+(h-top-bottom)*n/3;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke()}ctx.strokeStyle="#FF6B00";ctx.fillStyle="#FF6B00";ctx.lineWidth=3;ctx.beginPath();values.forEach((v,i)=>{const x=left+step*i,y=top+(h-top-bottom)*(1-v/max);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();values.forEach((v,i)=>{const x=left+step*i,y=top+(h-top-bottom)*(1-v/max);ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();ctx.fillStyle="#667085";ctx.fillText(labels[i]||"",x-10,h-8);ctx.fillStyle="#FF6B00"})};draw();if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas.parentElement);
 }
 function adminChart(){
-if(!window.Chart)return;
 const path=location.pathname;
 if(path.endsWith("/admin.html")){
 const anchor=$(".uai-estatisticas");if(!anchor)return;
