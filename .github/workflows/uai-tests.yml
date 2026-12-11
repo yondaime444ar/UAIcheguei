@@ -1,5 +1,9 @@
 name: UAIcheguei browser tests
 
+concurrency:
+  group: uai-tests-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
