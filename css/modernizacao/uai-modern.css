@@ -126,3 +126,14 @@ table{max-width:100%;border-collapse:collapse}
 .uai-app .uai-acoes{display:flex;flex-wrap:wrap;gap:8px}
 .uai-app .uai-acoes>*{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:520px){.uai-app .uai-acoes{flex-direction:column;align-items:stretch}.uai-app .uai-acoes>*{width:100%}}
+
+/* Ajuste específico do fluxo de confirmação em larguras estreitas. */
+@media(max-width:520px){
+ .uai-app{width:100%;max-width:100%;padding-inline:12px;overflow-x:clip}
+ .uai-app>.uai-card{width:100%!important;max-width:100%!important;margin:20px 0!important;padding:clamp(14px,4vw,24px)!important}
+ .uai-app :is(h1,h2,p,small,strong,a,span){overflow-wrap:anywhere;word-break:normal}
+ .uai-app .uai-acoes{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
+ .uai-app .uai-acoes .uai-botao{width:100%;min-width:0;white-space:normal;text-align:center;overflow-wrap:anywhere}
+ .rodape-uai,.rodape-uai *{min-width:0;max-width:100%}
+ .rodape-uai{overflow-x:clip}
+}
