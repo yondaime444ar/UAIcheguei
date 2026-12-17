@@ -31,12 +31,12 @@ function navegacao(){
  <a class="local" href="${pagina('conta.html')}#enderecos" aria-label="Endereço de entrega: ${escapar(destino)}">${icone('map-pin')}<span>${escapar(destino)}</span>${icone('chevron-down')}</a>
  <form class="busca" role="search" action="${pagina('cliente.html')}">
  <button type="submit" aria-label="Pesquisar">${icone('search')}</button>
- <input type="search" id="${buscaId}" aria-label="Buscar pratos ou restaurantes" placeholder="Buscar pratos ou restaurantes" autocomplete="off" maxlength="80" name="busca">
+ <input type="search" id="${buscaId}" aria-label="Buscar pratos ou restaurantes" placeholder="Buscar pratos e lojas" autocomplete="off" maxlength="80" name="busca">
  <div class="uai-search-results" hidden></div>
  </form>
  <nav class="acoes" aria-label="Sua conta">
  ${favorito}${tema}${carrinhoLink}
- <a class="entrar" href="${pagina(sessao||interna?perfil:'login.html')}">${icone('user-round')}${sessao||interna?'Perfil':'Entrar'}</a>
+ <a class="entrar ${sessao||interna?'perfil':''}" href="${pagina(sessao||interna?perfil:'login.html')}">${icone('user-round')}${sessao||interna?'Perfil':'Entrar'}</a>
  </nav>`}</div>`
  if(!compacta){
  topo.insertAdjacentHTML('afterend',`<nav class="atalhos container" aria-label="Cardápio">

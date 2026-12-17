@@ -1,133 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Detalhes da comida | UAIcheguei</title>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="../css/global/cliente-topo.css">
-        <link rel="stylesheet" href="../css/paginas/explorar_comidas.css">
-        <link rel="stylesheet" href="../css/global/rodape.css">
-        <link rel="stylesheet" href="../css/global/responsivo.css">
-        <link rel="stylesheet" href="../css/paginas/promocoes.css">
-        <link rel="stylesheet" href="../css/global/tema-escuro.css">
-        <link rel="stylesheet" href="../css/global/header-cores.css">
-        <link rel="stylesheet" href="../css/global/logo-global.css">
-        <link rel="stylesheet" href="../css/global/arte-mineira.css">
-        <link rel="stylesheet" href="../css/global/topo-mobile.css?v=2">
-        <link rel="stylesheet" href="../css/modernizacao/uai-modern.css?v=2">
-    <script defer src="https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.js"></script>
-    <script defer src="../js/uai-enhancements.js?v=2"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.js"></script>
-    <script type="module" src="../js/uai-motion.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espaguete | UAI CHEGUEI</title>
+  <meta name="description" content="Espaguete. Espaguete com molho à bolonhesa e manjericão. Veja o preço e personalize o pedido demonstrativo.">
+  <meta name="theme-color" content="#112221">
+  
+  <meta property="og:title" content="Espaguete | UAI CHEGUEI">
+  <meta property="og:description" content="Espaguete. Espaguete com molho à bolonhesa e manjericão. Veja o preço e personalize o pedido demonstrativo.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://yondaime444ar.github.io/UAIcheguei/img/feijao-tropeiro.jpg">
+  <link rel="icon" href="../img/logo-light.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <script src="../js/tema.js"></script>
+  <link rel="preload" href="../vendor/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/uai-enhancements.js"></script>
+  <script type="module" src="../js/vitrine.js"></script>
 </head>
-    <body>
-        <header class="cliente-cabecalho">
-            <div class="cliente-topo">
-                <a class="cliente-marca" href="cliente.html"><img src="../img/logo.png" alt="Logo UAIcheguei"><span>UAIcheguei</span> </a>
-                <form class="cliente-busca" action="cliente.html" method="get">
-                    <label for="busca-cliente">⌕</label>
-                    <input id="busca-cliente" type="search" name="busca" placeholder="O que você quer comer hoje?">
-                </form>
-                <nav class="cliente-acoes" aria-label="Área do cliente">
-                    <a href="carrinho.html">Carrinho</a>
-                    <a href="conta.html">Minha conta</a>
-                </nav>
-            </div>
-            <nav class="cliente-menu" aria-label="Navegação principal">
-                <a href="categorias.html">Categorias</a>
-                <a href="ofertas.html">Ofertas</a>
-                <a href="restaurantes.html">Restaurantes</a>
-                <a href="pedidos.html">Meus pedidos</a>
-            </nav>
-        </header>
-        <main class="explorar-novo pagina-detalhes">
-            <div class="trilha" aria-label="Localização">
-                <span>Ofertas</span>
-                <span>›</span> <span id="nome-trilha">Detalhes</span>
-            </div>
-            <a class="voltar-detalhes" href="ofertas.html">← Voltar para ofertas</a>
-            <section class="detalhe-produto" id="detalhe-produto">
-                <div class="detalhe-foto">
-                    <img id="detalhe-imagem" src="../img/macarrao.jpg" alt="Espaguete">
-                    <div class="selo-foto">
-                        DESTAQUE
-                    </div>
-                </div>
-                <div class="detalhe-info">
-                    <div class="linha-etiquetas">
-                        <span class="etiqueta-categoria" id="detalhe-categoria">COMIDA</span> <span class="etiqueta-desconto" id="detalhe-desconto"></span>
-                    </div>
-                    <h1 id="detalhe-nome">Espaguete</h1>
-                    <p class="detalhe-resumo" id="detalhe-resumo">Confira Espaguete no UAIcheguei.</p>
-                    <div class="preco-painel">
-                        <span class="preco-legenda">Preço promocional</span>
-                        <div class="detalhe-precos">
-                            <strong id="detalhe-preco">R$ 27,90</strong> <del id="detalhe-anterior"></del>
-                        </div>
-                        <span class="economia" id="detalhe-economia"></span>
-                    </div>
-                    <div class="infos-rapidas">
-                        <div>
-                            <span class="info-icone"></span>
-                            <div>
-                                <strong id="detalhe-porcao">Porção individual</strong> <small>Porção ilustrativa</small>
-                            </div>
-                        </div>
-                        <div>
-                            <span class="info-icone"></span>
-                            <div>
-                                <strong>Oferta especial</strong> <small>Valor de referência</small>
-                            </div>
-                        </div>
-                    </div>
-                    <h2>Sobre este prato</h2>
-                    <p id="detalhe-descricao">Conheça Espaguete. Produto ilustrativo do cardápio UAIcheguei.</p>
-                    <h2>Ingredientes principais</h2>
-                    <p id="detalhe-ingredientes">Os ingredientes variam conforme o produto escolhido.</p>
-                    <div class="observacao-detalhe">
-                        <strong>Informação importante</strong>
-                        <p>Os ingredientes e as porções são exemplos. Consulte o restaurante sobre alergênicos, alterações e disponibilidade antes de pedir.</p>
-                    </div>
-                    <div class="detalhe-botoes">
-                        <a class="botao-primario" href="ofertas.html">← Escolher outra comida</a>
-                        <a class="botao-secundario" href="carrinho.html">Ver carrinho →</a>
-                    </div>
-                    <p class="aviso-demo">Preços e imagens de referência. Os itens não são adicionados automaticamente ao carrinho.</p>
-                </div>
-            </section>
-            <section class="secao mais-opcoes">
-                <div class="cabeca-secao">
-                    <div>
-                        <span class="sobretitulo">MAIS SABORES</span>
-                        <h2>Você também pode gostar</h2>
-                        <p>Conheça outras opções em promoção.</p>
-                    </div>
-                    <a class="link-secao" href="ofertas.html">Ver todas →</a>
-                </div>
-                <div class="grade-cards grade-tres" id="sugestoes-comidas">
-                    <p>Veja mais opções na página de ofertas.</p>
-                </div>
-            </section>
-        </main>
-        <footer class="rodape-uai">
-            <div class="rodape-conteudo rodape-compacto">
-                <div class="rodape-marca">
-                    <span class="rodape-logo"><img src="../img/logo.png" alt="Logo UAIcheguei"><span>UAIcheguei</span> </span>
-                    <p>Comida boa, pertinho de você. O sabor de Minas chegando à sua casa!</p>
-                </div>
-                <div class="rodape-coluna">
-                    <h3>Sua conta</h3>
-                    <a href="login.html">Entrar</a> <a href="cadastro.html">Criar conta</a> <a href="senha.html">Recuperar senha</a>
-                </div>
-                <div class="rodape-coluna">
-                    <h3>Uai, que delícia!</h3>
-                    <p>Seu cantinho para descobrir novos sabores e pedir suas comidas favoritas.</p>
-                </div>
-            </div>
-            <div class="rodape-final">
-                <span> 2026 UAIcheguei. Feito com carinho em Minas Gerais.</span> <a href="../index.html">Ver página pública</a>
-            </div>
-        </footer>
-    </body>
+<body>
+  <header id="topo"></header>
+  <main id="conteudo" class="container vitrine" data-rota="espaguete">
+    <article id="detalhe" data-id="espaguete"><h1>Espaguete</h1><p>Espaguete com molho à bolonhesa e manjericão.</p></article>
+    <noscript>Ative o JavaScript para consultar o cardápio e usar a demonstração.</noscript>
+  </main>
+  <footer id="rodape"></footer>
+</body>
 </html>
