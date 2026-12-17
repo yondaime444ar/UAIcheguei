@@ -1,61 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <title>Criar conta | UAIcheguei</title>
-        <link rel="stylesheet" href="../css/paginas/cadastro.css">
-        <link rel="stylesheet" href="../css/global/responsivo.css">
-        <link rel="stylesheet" href="../css/global/tema-escuro.css">
-        <link rel="stylesheet" href="../css/paginas/acesso-novo.css">
-        <link rel="stylesheet" href="../css/global/logo-global.css">
-        <link rel="stylesheet" href="../css/paginas/acesso-funcional.css?v=1">
-        <script src="../js/acesso-local.js?v=3" defer></script>
-        <link rel="stylesheet" href="../css/modernizacao/uai-modern.css?v=2">
-    <script defer src="../js/uai-enhancements.js?v=2"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.js"></script>
-    <script type="module" src="../js/uai-motion.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Criar conta | UAI CHEGUEI</title>
+    <meta name="description" content="Experimente o cadastro de cliente do UAI CHEGUEI. Demonstração para maiores de 18 anos.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="../img/logo-light.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <script src="../js/tema.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/conta.css">
+    <script type="module" src="../js/uai-enhancements.js"></script>
+    <script type="module" src="../js/acesso-local.js"></script>
 </head>
-    <body>
-        <main class="container">
-            <section class="form-box">
-                <a href="../index.html" class="voltar">← Voltar ao início</a> <img class="marca-formulario" src="../img/logo.png" alt="Logo original do UAIcheguei">
-                <h1>Faça parte do UAIcheguei</h1>
-                <p class="descricao">Cadastre-se para aproveitar os sabores do UAIcheguei.</p>
-                <form id="form-cadastro">
-                    <label class="rotulo-acesso" for="nome">Nome</label>
-                    <input class="campo-form" id="nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required minlength="2">
-                    <label class="rotulo-acesso" for="cpf">CPF</label>
-                    <input class="campo-form" id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" autocomplete="off"
-                        placeholder="000.000.000-00" required>
-                    <label class="rotulo-acesso" for="email">E-mail</label>
-                    <input class="campo-form" id="email" name="email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
-                    <label class="rotulo-acesso" for="senha">Senha</label>
-                    <input class="campo-form" id="senha" name="senha" type="password" placeholder="Pelo menos 8 caracteres"
-                        autocomplete="new-password" required minlength="8">
-                    <label class="rotulo-acesso" for="confirmar-senha">Confirmar senha</label>
-                    <input class="campo-form" id="confirmar-senha" name="confirmar-senha" type="password" placeholder="Repita a senha"
-                        autocomplete="new-password" required minlength="8">
-                    <button class="botao" type="submit">Criar conta</button>
-                    <p id="mensagem" class="mensagem-acesso" role="status" aria-live="polite"></p>
-                </form>
-                <div id="cadastro-concluido" class="resultado-cadastro" hidden>
-                    <h2>Conta criada!</h2>
-                    <p>Seu cadastro foi concluído. Volte ao login para acessar sua conta.</p>
-                    <a class="botao-continuar" href="login.html">Ir para o login</a>
+<body class="compacto acesso">
+    <header id="topo"></header>
+    <main id="conteudo" class="container acesso-layout">
+        <section class="acesso-formulario">
+            <h1>Criar conta</h1>
+            <p class="muted" id="introducao">Cadastro demonstrativo para maiores de 18 anos. Use apenas dados fictícios.</p>
+            <form id="form-cadastro" aria-describedby="introducao" method="post">
+                <div class="campos-duplos">
+                    <div class="campo-conta">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" autocomplete="name" minlength="2" maxlength="60" placeholder="Seu nome" required>
+                    </div>
+                    <div class="campo-conta">
+                        <label for="nascimento">Data de nascimento</label>
+                        <input type="date" id="nascimento" min="1900-01-01" autocomplete="bday" required>
+                    </div>
                 </div>
-                <a href="login.html" class="voltar">Já tem uma conta? Entrar</a>
-                <p class="aviso-local">A criação de novas contas depende da integração com um servidor.</p>
-            </section>
-            <aside class="uai-imagem" aria-label="Identidade do UAIcheguei">
-                <img class="logo-destaque" src="../img/logo.png" alt="Logo original do UAIcheguei">
-                <div class="caixa-marrom">
-                    O melhor lugar para pedir comida <span class="laranja">em Minas!</span>
+                <div class="campo-conta">
+                    <label for="email">E-mail</label>
+                    <div class="controle-conta">
+                        <span data-icone="mail"></span>
+                        <input type="email" id="email" autocomplete="email" placeholder="nome@exemplo.com" maxlength="120" required>
+                    </div>
                 </div>
-            </aside>
-        </main>
-    </body>
+                <div class="campo-conta">
+                    <label for="senha">Senha</label>
+                    <div class="controle-conta">
+                        <span data-icone="lock-keyhole"></span>
+                        <input type="password" id="senha" autocomplete="new-password" placeholder="8 ou mais caracteres"
+                            minlength="8" maxlength="128" required>
+                        <button type="button" aria-label="Mostrar senha" aria-controls="senha" data-revelar>
+                            <span data-icone="eye"></span>
+                        </button>
+                    </div>
+                    <div id="seguranca" hidden>
+                        <meter id="forca" min="0" max="4" aria-label="Força da senha"></meter>
+                        <span role="status"></span>
+                    </div>
+                </div>
+                <div class="campo-conta">
+                    <label for="confirmar-senha">Confirmar senha</label>
+                    <div class="controle-conta">
+                        <span data-icone="lock-keyhole"></span>
+                        <input type="password" id="confirmar-senha" autocomplete="new-password" placeholder="Repita a senha"
+                            minlength="8" maxlength="128" required>
+                        <button type="button" aria-label="Mostrar confirmação de senha" aria-controls="confirmar-senha" data-revelar>
+                            <span data-icone="eye"></span>
+                        </button>
+                    </div>
+                </div>
+                <button class="botao" type="submit" disabled>Criar conta</button>
+                <p id="mensagem" role="status"></p>
+            </form>
+            <p class="acesso-links">Já tem conta? <a class="link-conta" href="login.html">Entrar</a></p>
+            <div id="resultado" hidden>
+                <span data-icone="circle-check"></span>
+                <h2 tabindex="-1">Cadastro simulado</h2>
+                <p class="muted">Seus dados foram validados. Você já pode testar o acesso de cliente com uma senha fictícia. Nenhuma senha foi armazenada.</p>
+                <a class="botao" href="login.html">Ir para o login</a>
+            </div>
+            <noscript>Ative o JavaScript para usar esta demonstração.</noscript>
+        </section>
+        <div class="acesso-arte" aria-hidden="true">
+            <img src="../img/logo.webp" width="691" height="695" alt="">
+        </div>
+    </main>
+</body>
 </html>
