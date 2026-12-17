@@ -1,0 +1,11 @@
+{
+"name":"UAI CHEGUEI",
+"short_name":"UAI CHEGUEI",
+"lang":"pt-BR",
+"scope":"./",
+"start_url":"./",
+"display":"standalone",
+"theme_color":"#112221",
+"background_color":"#faf9f6",
+"icons":[{"src":"img/app-192.png","sizes":"192x192","type":"image/png"},{"src":"img/app-512.png","sizes":"512x512","type":"image/png"}]
+}

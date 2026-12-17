@@ -4,9 +4,16 @@
   "private": true,
   "description": "Plataforma acadêmica de delivery - UAIcheguei",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "vendor": "node scripts/vendor.cjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2"
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@playwright/test": "1.65.2",
+    "chart.js": "4.6.2",
+    "fuse.js": "7.5.0",
+    "lucide": "1.89.0",
+    "prettier": "3.10.3"
   }
 }
