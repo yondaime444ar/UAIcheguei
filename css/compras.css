@@ -1,0 +1,506 @@
+.compras {
+    padding-block: clamp(24px, 4vw, 56px) 64px;
+    overflow-wrap: anywhere;
+}
+
+.compras-titulo,
+.compras-acoes,
+.aplicar-cupom,
+.cupom-aplicado,
+#desfazer:not(:empty) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.compras-titulo,
+.cupom-aplicado,
+#desfazer {
+    justify-content: space-between;
+}
+
+.compras-titulo {
+    margin-bottom: var(--espaco);
+}
+
+.compras-titulo > div,
+.compras-coluna,
+.compras-resumo,
+.campos-entrega,
+.compras-campo,
+.compras-valores,
+#historico {
+    display: grid;
+    min-width: 0;
+    gap: var(--espaco);
+}
+
+.compras-titulo > div,
+.compras-campo {
+    gap: 6px;
+}
+
+.compras-link,
+.compras summary {
+    color: var(--destaque);
+    font-size: .9375rem;
+    font-weight: 750;
+    min-height: 44px;
+}
+
+.compras-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.compras summary {
+    padding-block: 11px;
+}
+
+.compras-link:hover,
+.compras summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.compras-grade {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaco);
+}
+
+.compras-item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+    gap: 8px 14px;
+    padding-block: var(--espaco) 8px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.compras-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 12px;
+}
+
+.compras-item > .compras-acoes,
+.compras-nota {
+    grid-column: 1 / -1;
+}
+
+.cp-produto-info p,
+.compras-resumo .muted,
+.compras-erro,
+.metodos p {
+    font-size: .875rem;
+}
+
+.compras-preco {
+    grid-column: 2;
+    font-size: 1.125rem;
+}
+
+.compras-quantidade {
+    display: flex;
+    align-items: center;
+    border-radius: 12px;
+    background: var(--alternativa);
+}
+
+.compras-quantidade button {
+    width: 44px;
+    height: 44px;
+    border-radius: inherit;
+}
+
+.compras-quantidade button:disabled {
+    opacity: .45;
+}
+
+.compras-quantidade button:enabled:hover {
+    background: var(--suave);
+    color: var(--destaque);
+}
+
+.compras-quantidade strong {
+    min-width: 1.5em;
+    text-align: center;
+}
+
+.compras-itens > a {
+    margin-top: 12px;
+}
+
+.compras-resumo {
+    gap: 18px;
+    box-shadow: var(--sombra);
+}
+
+.compras-campo,
+#form-cupom label {
+    font-weight: 700;
+    font-size: .9375rem;
+}
+
+.compras :is(input:not([type="radio"]), textarea, select) {
+    width: 100%;
+    min-width: 0;
+    background: var(--superficie);
+    border: 1px solid color-mix(in srgb, var(--muted), var(--borda));
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 450;
+    padding: 11px 12px;
+}
+
+.compras textarea {
+    resize: vertical;
+    min-height: 72px;
+}
+
+.compras ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.aplicar-cupom {
+    margin-block: 8px;
+    gap: 8px;
+}
+
+#cupom {
+    flex: 1 0 105px;
+}
+
+.cupom-aplicado,
+#desfazer:not(:empty) {
+    background: var(--suave);
+    border-radius: 12px;
+    color: var(--destaque);
+    padding: 6px 14px;
+}
+
+#desfazer:not(:empty) {
+    margin-bottom: 16px;
+}
+
+.compras-valores {
+    gap: 10px;
+}
+
+.compras-valores p,
+.compras-total,
+.compras-revisao li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.compras-total {
+    border-top: 1px solid var(--borda);
+    padding-top: 14px;
+    font-weight: 800;
+    font-size: 1.25rem;
+}
+
+.desconto,
+#simbolo-pedido {
+    color: var(--sucesso);
+}
+
+.compras-erro {
+    color: var(--erro);
+    font-weight: 650;
+}
+
+.compras-erro:empty,
+#recibo:empty {
+    display: none;
+}
+
+.compras-erro:not(:empty) {
+    margin-block: 6px;
+}
+
+.uai-cart-empty,
+.comprovante {
+    grid-column: 1 / -1;
+    padding-block: clamp(36px, 6vw, 72px);
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+}
+
+.compras-simbolo,
+#simbolo-pedido {
+    display: grid;
+    place-items: center;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: var(--alternativa);
+    --tamanho-icone: 34px;
+}
+
+.compras-simbolo {
+    color: var(--destaque);
+    background: var(--suave);
+}
+
+#confirmar-limpeza {
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: var(--espaco);
+    max-width: min(92%, 440px);
+}
+
+#confirmar-limpeza::backdrop {
+    background: #0c151490;
+}
+
+#confirmar-limpeza p {
+    color: var(--muted);
+    margin-block: 14px 20px;
+}
+
+.compras-acoes .botao {
+    flex: 1 1 auto;
+}
+
+.metodos {
+    margin: 0;
+    min-width: 0;
+}
+
+.metodos p {
+    margin-block: 12px;
+}
+
+.metodos-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.metodos-opcoes label {
+    flex: 1 1 120px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    padding: 14px;
+    border: 1px solid var(--borda);
+    cursor: pointer;
+    font-weight: 650;
+}
+
+.metodos-opcoes label:has(:checked) {
+    color: var(--destaque);
+    background: var(--suave);
+    border-color: currentColor;
+}
+
+.metodos-opcoes input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.compras-revisao {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.compras-revisao li {
+    margin-bottom: 12px;
+}
+
+.compras-revisao div {
+    flex: 1 1 138px;
+}
+
+.compras-revisao small {
+    display: block;
+    font-size: .875rem;
+    color: var(--muted);
+}
+
+#resumo-pagamento ul,
+.dados-recibo ul {
+    border-bottom: 1px solid var(--borda);
+    margin-bottom: 14px;
+}
+
+.dados-recibo .muted {
+    margin-block: 12px;
+    font-size: .9375rem;
+}
+
+.pedido-local .dados-recibo {
+    max-width: 600px;
+}
+
+#revisao-entrega {
+    font-size: .9375rem;
+    display: grid;
+    gap: 8px;
+    color: var(--muted);
+}
+
+#revisao-entrega p {
+    display: flex;
+    gap: 10px;
+}
+
+.comprovante {
+    max-width: 700px;
+    margin-inline: auto;
+}
+
+#recibo {
+    width: min(460px, 100%);
+    text-align: left;
+    margin-block: 14px;
+}
+
+.comprovante .uai-nota {
+    max-width: 46ch;
+}
+
+.etapa-atual {
+    color: var(--sucesso);
+}
+
+.etapas {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: .9375rem;
+    font-weight: 600;
+}
+
+.etapas li {
+    display: flex;
+    position: relative;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+}
+
+.etapas li + li {
+    margin-top: 12px;
+}
+
+.etapas li + li::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: -12px;
+    height: 12px;
+    width: 2px;
+    background: var(--borda);
+}
+
+.etapas span {
+    display: grid;
+    place-items: center;
+    background: var(--alternativa);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex: none;
+}
+
+.etapas .atingida {
+    color: var(--texto);
+    font-weight: 800;
+}
+
+.etapas .atingida span,
+.etapas .atingida + .atingida::before {
+    background: var(--primaria);
+    color: #14201d;
+}
+
+.pedido-local details {
+    border-block: 1px solid var(--borda);
+    padding-block: 6px;
+    margin-block: var(--espaco);
+}
+
+@media (min-width: 560px) {
+    .compras-item {
+        grid-template-columns: 104px 1fr auto;
+        gap: 6px 18px;
+    }
+
+    .compras-item img {
+        grid-row: span 2;
+    }
+
+    .compras-preco {
+        grid-column: 3;
+    }
+
+    .compras-item > .compras-acoes,
+    .compras-nota {
+        grid-column: 2 / -1;
+    }
+
+    .compras-acoes .botao {
+        flex-grow: 0;
+    }
+
+    .pedido-local .compras-acoes {
+        justify-content: flex-end;
+    }
+}
+
+@media (min-width: 820px) {
+    .etapas {
+        display: flex;
+    }
+
+    .etapas li {
+        flex: 1;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .etapas li + li {
+        margin-top: 0;
+    }
+
+    .etapas li + li::before {
+        top: 15px;
+        height: 2px;
+        width: calc(100% - 32px);
+        left: calc(-50% + 16px);
+    }
+}
+
+@media (min-width: 960px) {
+    .compras-grade {
+        grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+    }
+
+    .campos-entrega {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .campos-entrega > :not(:nth-child(2), :nth-child(3)) {
+        grid-column: 1 / -1;
+    }
+}
