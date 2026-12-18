@@ -1,40 +1,72 @@
-# UAIcheguei
+# UAI CHEGUEI
 
-Projeto acadêmico de uma plataforma de delivery com identidade visual inspirada em Minas Gerais.
+Projeto integrador do **1º DSB**. A turma desenvolveu uma plataforma de delivery com identidade mineira para explorar, no navegador, o caminho entre escolher um prato, receber um pedido no restaurante e acompanhar uma entrega.
 
-## Tecnologias
-- HTML5, CSS3 e JavaScript puro.
-- Páginas estáticas; sem API, backend ou banco de dados conectado.
-- Carrinho, tema e histórico de pedidos de demonstração são salvos no armazenamento local do navegador.
-- Não há gateway de pagamento, cobrança, envio de pedidos ou autenticação segura.
+**Use dados fictícios.** O projeto é uma demonstração estática. Nenhuma compra é enviada a uma loja e nenhum pagamento é processado.
 
-## Bibliotecas
-| Biblioteca | Versão | Utilização |
-|---|---:|---|
-| Fuse.js | 7.5.0 | Busca aproximada no catálogo, tolerante a pequenos erros de digitação. |
-| Lucide | 1.89.0 | Ícones SVG na navegação e nos controles. |
-| Motion | 15.0.2 | Animações de entrada com respeito a movimento reduzido. |
-| Embla Carousel | 8.6.0 | Carrossel responsivo de ofertas. |
-| Chart.js | 4.6.2 | Gráficos de demonstração nos painéis de administração, restaurante e entregador. |
+![Página inicial do UAI CHEGUEI com feijão-tropeiro, categorias e ofertas](docs/capturas/inicio.jpg)
 
-As versões são fixadas nos endereços CDN e cada biblioteca é carregada apenas nas páginas que a utilizam.
+[Início no celular](docs/capturas/inicio-celular.jpg) · [Cardápio](docs/capturas/cardapio.jpg) · [Acesso](docs/capturas/login-light-390.jpg) · [Proprietário](docs/capturas/restaurante-dark-1440.jpg) · [Entregador](docs/capturas/entregador-dark-390.jpg)
 
-## Recursos adicionados
-- Página inicial refeita e responsiva.
-- Busca inteligente de comidas e categorias.
-- Adição rápida ao carrinho diretamente das vitrines e páginas de detalhes.
-- Favoritos salvos localmente.
-- Filtros por categoria e ordenação por preço ou nome.
-- Quantidade, remoção, subtotal e taxa ilustrativa no carrinho.
-- Checkout e confirmação de demonstração, com pedidos guardados localmente.
-- Histórico local de pedidos.
-- Alternância de tema claro/escuro persistente.
-- Gráficos ilustrativos nos três painéis.
-- Carrosséis de produtos e restaurantes com toque e arraste no celular.
-- Ícones Lucide e animações Motion distribuídos pelas páginas internas.
+## Executar
 
-## Como testar
-Use um servidor local (por exemplo, Live Server) ou um host estático HTTP/HTTPS. Os módulos JavaScript e recursos CDN devem ser testados por HTTP, não abrindo os arquivos com `file://`.
+Com Node.js 22 ou superior, na raiz do projeto, execute o servidor local sem instalar dependências de produção.
 
-## Limites da demonstração
-O login continua sendo um exemplo com credenciais fixas visíveis no JavaScript. Não use senhas pessoais. Para produção, será necessário backend, banco de dados, autenticação segura, controle de permissões no servidor e integração real de pagamentos e pedidos.
+```sh
+node tests/server.cjs
+```
+
+Abra [a página inicial](http://127.0.0.1:4181/) ou [a simulação do subdiretório do Pages](http://127.0.0.1:4181/UAIcheguei/). Use HTTP local ou HTTPS para os módulos e o service worker. A interface não exige compilação.
+
+## Experimentar
+
+1. Busque **tropeiro**, escolha o restaurante ou abra os detalhes de um prato. A busca tolera pequenos erros e permite limpar o histórico. Combine categoria, preço, avaliação, prazo, promoção, disponibilidade, frete e restaurantes favoritos. Os valores das lojas são ilustrativos.
+2. Use o coração para guardar pratos e restaurantes. Em **Perfil**, salve um endereço fictício e ajuste o tema. No carrinho, edite quantidades e observações. A simulação usa a maior taxa de entrega das lojas escolhidas. O limite é de 99 unidades por item.
+3. Experimente um cupom por vez. **UAI10** dá 10% de desconto no subtotal, **PRIMEIRACOMPRA** desconta até R$ 8 no primeiro pedido e **FRETEGRATIS** elimina o frete quando houver taxa. Também há cupons percentuais criados nos painéis.
+4. Revise endereço, observações, método e total. Salve a simulação e acompanhe o pedido em **Meus pedidos**. Avance as etapas ou repita a compra com os preços atuais.
+5. Em **Entrar**, escolha Cliente, Proprietário de restaurante, Entregador ou Administrador. Digite um e-mail fictício válido e uma senha descartável com pelo menos oito caracteres. Cadastro verifica 18 anos completos. Recuperação demonstra a redefinição sem enviar e-mail. Esses fluxos não criam credenciais nem restringem o acesso aos painéis.
+
+O restaurante permite alterar metas e disponibilidade, editar produtos e categorias, acompanhar pedidos, criar cupons e exportar relatórios. A administração mostra indicadores, parceiros e controles locais. No painel do entregador é possível pausar, aceitar, retirar e concluir entregas fictícias, ver histórico, ganhos, metas e bônus. Interaja somente com o veículo parado.
+
+## Limites e privacidade
+
+- Perfil, pedidos, endereços, carrinho, buscas, favoritos, preferências e painéis compartilham o armazenamento local da mesma origem. O perfil de acesso fica na sessão da aba. **Sair** encerra esse acesso e conserva os dados locais. Para uma demonstração limpa, use um perfil de navegador separado. Não use dados pessoais reais.
+- O catálogo público contém 27 pratos e 13 restaurantes. A edição de preços, nomes e novos itens é um exercício interno do painel. A disponibilidade dos produtos vinculados e os cupons ativos refletem na vitrine ou na compra. Os gráficos combinam exemplos identificados com dados locais quando aplicável. A lista de rotas do entregador é uma simulação independente.
+- Sem servidor, não há autorização por usuário, sincronização entre dispositivos, validação comercial de preços, pagamentos, despacho, geolocalização ou rastreamento real. Uma implantação comercial precisa desses serviços e de políticas de privacidade e retenção.
+- O manifesto e o service worker permitem instalação em navegadores compatíveis. A navegação prioriza a rede. O cache reserva o cardápio e a base visual, reaproveita recursos públicos visitados e oferece uma página de contingência. Fotos não visitadas podem usar a marca como alternativa. Páginas privadas exigem conexão.
+
+## Manutenção
+
+| Caminho | Responsabilidade |
+|---|---|
+| `index.html`, `paginas/` | Entrada e 50 páginas internas com URLs relativas |
+| `css/style.css` | Tokens, temas, navegação, vitrine e adaptação à tela |
+| `css/{conta,compras,paineis}.css` | Estilos por atividade |
+| `js/tema.js`, `js/uai-enhancements.js` | Tema antes da pintura, topo, acessibilidade, avisos e favoritos |
+| `js/catalogo.js`, `js/dados.js`, `js/busca.js`, `js/vitrine.js` | Produtos, lojas, persistência, pesquisa e filtros |
+| `js/acesso-local.js`, `js/compras.js`, `js/paineis.js` | Formulários, pedido e painéis |
+| `img/`, `vendor/` | Fotos, ícones oficiais, bibliotecas, fonte e licenças |
+| `manifest.webmanifest`, `sw.js` | Instalação e versão da base offline |
+| `tests/`, `.github/workflows/` | Testes de navegador, matriz visual e integração contínua |
+| `AGENTS.md`, `.codex/agents/` | Regras da equipe e perfis de especialistas |
+
+O site usa HTML, CSS, JavaScript em módulos e recursos estáticos versionados. **Fuse.js 7.5.0** faz a pesquisa aproximada, **Lucide 1.89.0** fornece um subconjunto de SVG, **Chart.js 4.6.2** carrega nos painéis e **DM Sans variável 5.3.1 do Fontsource** fornece a tipografia. Rolagem por toque, diálogos, animações, formatação de moeda e datas usam recursos nativos. As versões estão em `package-lock.json`. Após atualizar as dependências locais, rode `npm run vendor` e confira as licenças.
+
+## Testar
+
+```sh
+npm ci
+npx playwright install --with-deps chromium firefox webkit
+npm test
+npm run matriz
+```
+
+A suíte inicia o servidor quando necessário. A matriz cria seu próprio servidor, verifica todas as páginas sob o subdiretório do repositório em 11 larguras e dois temas e salva em `evidencias-locais/` as capturas de 390 e 1440 px e o arquivo `evidencias.json`. Veja [o relatório e as evidências](docs/RELATORIO.md).
+
+## GitHub Pages
+
+O endereço esperado quando a raiz deste projeto for publicada é [yondaime444ar.github.io/UAIcheguei/](https://yondaime444ar.github.io/UAIcheguei/). O conteúdo exibido depende da revisão publicada. A branch de modernização é `modernizacao-uai-cheguei`. A publicação e a reversão estão descritas no [relatório](docs/RELATORIO.md).
+
+## Integrantes
+
+Yago, Rian, Marcos, Nicolas Germano e Arthur.
