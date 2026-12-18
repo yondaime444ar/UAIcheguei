@@ -1,0 +1,7 @@
+{
+  "printWidth": 108,
+  "tabWidth": 4,
+  "overrides": [
+    { "files": ["*.json", "*.cjs", "*.css", "*.html"], "options": { "tabWidth": 2 } }
+  ]
+}

@@ -1,39 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <title>Recuperar senha | UAIcheguei</title>
-        <link rel="stylesheet" href="../css/paginas/login.css">
-        <link rel="stylesheet" href="../css/global/responsivo.css">
-        <link rel="stylesheet" href="../css/paginas/acesso-novo.css">
-        <link rel="stylesheet" href="../css/global/logo-global.css">
-        <link rel="stylesheet" href="../css/paginas/acesso-funcional.css?v=1">
-        <link rel="stylesheet" href="../css/modernizacao/uai-modern.css?v=2">
-    <script defer src="../js/uai-enhancements.js?v=2"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.js"></script>
-    <script type="module" src="../js/uai-motion.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recuperar senha | UAI CHEGUEI</title>
+    <meta name="description" content="Simule a recuperação de senha do UAI CHEGUEI sem envio de e-mail.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="../img/logo-light.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <script src="../js/tema.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/conta.css">
+    <script type="module" src="../js/uai-enhancements.js"></script>
+    <script type="module" src="../js/acesso-local.js"></script>
 </head>
-    <body>
-        <main class="container">
-            <section class="caixa-branca">
-                <a class="voltar-inicio" href="login.html">← Voltar ao login</a>
-                <img class="marca-formulario" src="../img/logo.png" alt="Logo do UAIcheguei">
-                <h1>Recuperar senha</h1>
-                <h2>Volte para sua conta</h2>
-                <p class="descricao">A redefinição de senha ainda não está disponível. Para acessar sua conta, volte à página de login.</p>
-                <a class="botao-continuar" href="login.html">Continuar para o login</a>
-                <p class="aviso-local">Este botão retorna ao login, mas não altera a senha cadastrada.</p>
-            </section>
-            <aside class="uai_imagem" aria-label="Identidade do UAIcheguei">
-                <img class="logo-destaque" src="../img/logo.png" alt="Logo do UAIcheguei">
-                <div class="caixa-marrom">
-                    O melhor lugar para pedir comida <span class="laranja">em Minas!</span>
+<body class="compacto acesso">
+    <header id="topo"></header>
+    <main id="conteudo" class="container acesso-layout">
+        <section class="acesso-formulario">
+            <h1>Recuperar senha</h1>
+            <p class="muted" id="introducao">Informe um e-mail fictício. Nesta demonstração, você segue para a próxima etapa sem receber uma mensagem.</p>
+            <form id="form-senha" aria-describedby="introducao" method="post">
+                <div class="campo-conta">
+                    <label for="email">E-mail</label>
+                    <div class="controle-conta">
+                        <span data-icone="mail"></span>
+                        <input type="email" id="email" autocomplete="email" placeholder="nome@exemplo.com" maxlength="120" required>
+                    </div>
                 </div>
-            </aside>
-        </main>
-    </body>
+                <fieldset id="nova-senha" hidden disabled>
+                    <legend>Escolha uma senha fictícia</legend>
+                    <div class="campo-conta">
+                        <label for="senha">Senha</label>
+                        <div class="controle-conta">
+                            <span data-icone="lock-keyhole"></span>
+                            <input type="password" id="senha" autocomplete="new-password" placeholder="8 ou mais caracteres"
+                                minlength="8" maxlength="128" required>
+                            <button type="button" aria-label="Mostrar senha" aria-controls="senha" data-revelar>
+                                <span data-icone="eye"></span>
+                            </button>
+                        </div>
+                        <div id="seguranca" hidden>
+                            <meter id="forca" min="0" max="4" aria-label="Força da senha"></meter>
+                            <span role="status"></span>
+                        </div>
+                    </div>
+                    <div class="campo-conta">
+                        <label for="confirmar-senha">Confirmar senha</label>
+                        <div class="controle-conta">
+                            <span data-icone="lock-keyhole"></span>
+                            <input type="password" id="confirmar-senha" autocomplete="new-password" placeholder="Repita a senha"
+                                minlength="8" maxlength="128" required>
+                            <button type="button" aria-label="Mostrar confirmação de senha" aria-controls="confirmar-senha" data-revelar>
+                                <span data-icone="eye"></span>
+                            </button>
+                        </div>
+                    </div>
+                </fieldset>
+                <button class="botao" type="submit" disabled>Continuar</button>
+                <p id="mensagem" role="status"></p>
+            </form>
+            <p class="acesso-links"><a class="link-conta" href="login.html">Voltar ao login</a></p>
+            <div id="resultado" hidden>
+                <span data-icone="circle-check"></span>
+                <h2 tabindex="-1">Redefinição simulada</h2>
+                <p class="muted">A senha foi validada e descartada. Nenhuma conta real foi alterada.</p>
+                <a class="botao" href="login.html">Ir para o login</a>
+            </div>
+            <noscript>Ative o JavaScript para usar esta demonstração.</noscript>
+        </section>
+        <div class="acesso-arte" aria-hidden="true">
+            <img src="../img/logo.webp" width="691" height="695" alt="">
+        </div>
+    </main>
+</body>
 </html>

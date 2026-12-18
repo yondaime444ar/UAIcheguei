@@ -1,4 +1,4 @@
-name: UAIcheguei browser tests
+name: UAI CHEGUEI browser tests
 
 concurrency:
   group: uai-tests-${{ github.ref }}
@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - modernizacao/uai-v1
+      - modernizacao-uai-cheguei
   workflow_dispatch:
 
 permissions:
@@ -24,8 +25,8 @@ jobs:
         with:
           node-version: 22
       - name: Install test dependencies
-        run: npm install
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npm ci
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Run browser tests
         run: npm test

@@ -1,137 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description"
-            content="Explore categorias de comidas no UAIcheguei: sorvetes, açaí, pizzas, lanches e sabores mineiros.">
-        <title>Categorias | UAIcheguei</title>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="../css/global/cliente-topo.css">
-        <link rel="stylesheet" href="../css/global/header-cores.css">
-        <link rel="stylesheet" href="../css/paginas/categorias-novas.css">
-        <link rel="stylesheet" href="../css/global/logo-global.css">
-        <link rel="stylesheet" href="../css/global/arte-mineira.css">
-        <link rel="stylesheet" href="../css/global/topo-mobile.css?v=2">
-        <link rel="stylesheet" href="../css/modernizacao/uai-modern.css?v=2">
-    <script defer src="https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.js"></script>
-    <script defer src="../js/uai-enhancements.js?v=2"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.js"></script>
-    <script type="module" src="../js/uai-motion.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categorias | UAI CHEGUEI</title>
+  <meta name="description" content="Peça na demonstração de delivery mineiro. Conheça pratos, preços e restaurantes de Uberlândia.">
+  <meta name="theme-color" content="#112221">
+
+  <meta property="og:title" content="Categorias | UAI CHEGUEI">
+  <meta property="og:description" content="Peça na demonstração de delivery mineiro. Conheça pratos, preços e restaurantes de Uberlândia.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://yondaime444ar.github.io/UAIcheguei/img/feijao-tropeiro.jpg">
+  <link rel="icon" href="../img/logo-light.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <script src="../js/tema.js"></script>
+  <link rel="preload" href="../vendor/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/uai-enhancements.js"></script>
+  <script type="module" src="../js/vitrine.js"></script>
 </head>
-    <body>
-        <header class="cliente-cabecalho">
-            <div class="cliente-topo">
-                <a class="cliente-marca" href="cliente.html"><img src="../img/logo.png" alt="Logo UAIcheguei"><span>UAIcheguei</span></a>
-                <form class="cliente-busca" action="cliente.html" method="get">
-                    <label for="busca">⌕</label>
-                    <input id="busca" name="busca" type="search" placeholder="O que você quer comer hoje?">
-                </form>
-                <nav class="cliente-acoes" aria-label="Área do cliente">
-                    <a href="carrinho.html">Carrinho</a>
-                    <a href="conta.html">Minha conta</a>
-                </nav>
-            </div>
-            <nav class="cliente-menu" aria-label="Menu">
-                <a href="categorias.html" aria-current="page">Categorias</a>
-                <a href="ofertas.html">Ofertas</a>
-                <a href="restaurantes.html">Restaurantes</a>
-                <a href="pedidos.html">Meus pedidos</a>
-            </nav>
-        </header>
-        <main class="categorias-pagina">
-            <section class="categorias-hero">
-                <span>ESCOLHA SEU SABOR</span>
-                <h1>Explore nossas categorias</h1>
-                <p>De um pão de queijo quentinho a um açaí gelado. Encontre seu próximo favorito!</p>
-            </section>
-            <section aria-label="Categorias de comidas">
-                <div class="categorias-grade">
-                    <a class="categoria-cartao" href="mineiras.html">
-                        <span class="categoria-emoji" aria-hidden="true">🍲</span>
-                        <div>
-                            <h2>Comidas mineiras</h2>
-                            <p>Feijão-tropeiro, tutu, galinhada e comida caseira.</p>
-                        </div>
-                        <span class="categoria-seta" aria-hidden="true">→</span>
-                    </a>
-                    <a class="categoria-cartao" href="pizzas.html">
-                        <span class="categoria-emoji" aria-hidden="true">🍕</span>
-                        <div>
-                            <h2>Pizzas</h2>
-                            <p>Calabresa, marguerita e muito queijo.</p>
-                        </div>
-                        <span class="categoria-seta" aria-hidden="true">→</span>
-                    </a>
-                    <a class="categoria-cartao" href="lanches.html">
-                        <span class="categoria-emoji" aria-hidden="true">🍔</span>
-                        <div>
-                            <h2>Hambúrgueres</h2>
-                            <p>Lanches artesanais e especiais.</p>
-                        </div>
-                        <span class="categoria-seta" aria-hidden="true">→</span>
-                    </a>
-                    <a class="categoria-cartao" href="massas.html">
-                        <span class="categoria-emoji" aria-hidden="true">🍝</span>
-                        <div>
-                            <h2>Massas</h2>
-                            <p>Macarrão e pratos com molho.</p>
-                        </div>
-                        <span class="categoria-seta" aria-hidden="true">→</span>
-                    </a>
-                    <a class="categoria-cartao" href="quitandas.html">
-                        <span class="categoria-emoji" aria-hidden="true">🧀</span>
-                        <div>
-                            <h2>Quitandas</h2>
-                            <p>Pão de queijo, bolo de fubá e bolo de chocolate.</p>
-                        </div>
-                        <span class="categoria-seta" aria-hidden="true">→</span>
-                    </a>
-                    <a class="categoria-cartao" href="doces.html">
-                        <span class="categoria-emoji" aria-hidden="true">🍮</span>
-                        <div>
-                            <h2>Doces</h2>
-                            <p>Doce de leite e sobremesas.</p>
-                        </div>
-                        <span class="categoria-seta" aria-hidden="true">→</span>
-                    </a>
-                    <a class="categoria-cartao" href="sorvetes.html">
-                        <span class="categoria-emoji" aria-hidden="true">🍨</span>
-                        <div>
-                            <h2>Sorvetes</h2>
-                            <p>Sabores geladinhos para todos os gostos.</p>
-                        </div>
-                        <span class="categoria-seta" aria-hidden="true">→</span>
-                    </a>
-                    <a class="categoria-cartao" href="acai.html">
-                        <span class="categoria-emoji" aria-hidden="true">🥣</span>
-                        <div>
-                            <h2>Açaí</h2>
-                            <p>Açaí com frutas e acompanhamentos.</p>
-                        </div>
-                        <span class="categoria-seta" aria-hidden="true">→</span>
-                    </a>
-                    <a class="categoria-cartao" href="bebidas.html">
-                        <span class="categoria-emoji" aria-hidden="true">🥤</span>
-                        <div>
-                            <h2>Bebidas</h2>
-                            <p>Sucos, refrigerantes e bebidas geladas.</p>
-                        </div>
-                        <span class="categoria-seta" aria-hidden="true">→</span>
-                    </a>
-                    <a class="categoria-cartao" href="porcoes.html">
-                        <span class="categoria-emoji" aria-hidden="true">🍟</span>
-                        <div>
-                            <h2>Porções</h2>
-                            <p>Batata frita e petiscos.</p>
-                        </div>
-                        <span class="categoria-seta" aria-hidden="true">→</span>
-                    </a>
-                </div>
-            </section>
-        </main>
-        <footer class="categorias-rodape">
-            2026 UAIcheguei · Seu delivery com gostinho de Minas.
-        </footer>
-    </body>
+<body>
+  <header id="topo"></header>
+  <main id="conteudo" class="container vitrine" data-rota="categorias">
+    <div class="titulo"><h1>Categorias</h1><p>Do café da manhã à sobremesa, escolha por onde começar.</p></div>
+<nav class="todas" aria-label="Categorias"><a href="mineiras.html"><img src="../img/feijao-tropeiro.webp" alt="" width="300" height="180">Comidas mineiras<span data-seta></span></a>
+<a href="lanches.html"><img src="../img/hamburguer.webp" alt="" width="300" height="180">Lanches<span data-seta></span></a>
+<a href="pizzas.html"><img src="../img/pizza-marguerita.webp" alt="" width="300" height="180">Pizzas<span data-seta></span></a>
+<a href="quitandas.html"><img src="../img/pao-de-queijo.webp" alt="" width="300" height="180">Quitandas<span data-seta></span></a>
+<a href="massas.html"><img src="../img/espaguete.webp" alt="" width="300" height="180">Massas<span data-seta></span></a>
+<a href="porcoes.html"><img src="../img/batata-frita.webp" alt="" width="300" height="180">Porções<span data-seta></span></a>
+<a href="doces.html"><img src="../img/bolo-chocolate.webp" alt="" width="300" height="180">Sobremesas<span data-seta></span></a>
+<a href="acai.html"><img src="../img/acai.webp" alt="" width="300" height="180">Açaí<span data-seta></span></a>
+<a href="bebidas.html"><img src="../img/limonada.webp" alt="" width="300" height="180">Bebidas<span data-seta></span></a>
+<a href="sorvetes.html"><img src="../img/sorvete.webp" alt="" width="300" height="180">Sorvetes<span data-seta></span></a></nav>
+    <noscript>Ative o JavaScript para consultar o cardápio e usar a demonstração.</noscript>
+  </main>
+  <footer id="rodape"></footer>
+</body>
 </html>

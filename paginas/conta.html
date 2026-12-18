@@ -1,147 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Informações da conta | UAIcheguei</title>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="../css/global/cliente-topo.css">
-        <link rel="stylesheet" href="../css/paginas/informacoes_conta.css?v=5">
-        <link rel="stylesheet" href="../css/global/rodape.css">
-        <link rel="stylesheet" href="../css/global/responsivo.css">
-        <link rel="stylesheet" href="../css/global/tema-escuro.css">
-        <link rel="stylesheet" href="../css/global/header-cores.css">
-        <link rel="stylesheet" href="../css/paginas/vitrine-ajustes.css">
-        <link rel="stylesheet" href="../css/global/logo-global.css">
-        <link rel="stylesheet" href="../css/global/dados-demo.css">
-        <link rel="stylesheet" href="../css/global/arte-mineira.css?v=1">
-        <link rel="stylesheet" href="../css/global/topo-mobile.css?v=2">
-        <link rel="stylesheet" href="../css/modernizacao/uai-modern.css?v=2">
-    <script defer src="https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.js"></script>
-    <script defer src="../js/uai-enhancements.js?v=2"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.js"></script>
-    <script type="module" src="../js/uai-motion.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minha conta | UAI CHEGUEI</title>
+    <meta name="description" content="Edite seu perfil de demonstração, endereços de entrega e preferências do UAI CHEGUEI.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="../img/logo-light.svg">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <script src="../js/tema.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/conta.css">
+    <script type="module" src="../js/uai-enhancements.js"></script>
+    <script type="module" src="../js/acesso-local.js"></script>
 </head>
-    <body>
-        <header class="cliente-cabecalho">
-            <div class="cliente-topo">
-                <a class="cliente-marca" href="cliente.html"><img src="../img/logo.png" alt="Logo UAIcheguei"><span>UAIcheguei</span> </a>
-                <form class="cliente-busca" action="cliente.html" method="get">
-                    <label for="busca-cliente">⌕</label>
-                    <input id="busca-cliente" type="search" name="busca" placeholder="O que você quer comer hoje?">
-                </form>
-                <nav class="cliente-acoes" aria-label="Área do cliente">
-                    <a href="carrinho.html">Carrinho</a>
-                    <a href="conta.html">Minha conta</a>
+<body>
+    <header id="topo"></header>
+    <main id="conteudo" class="container conta">
+        <div class="titulo-conta">
+            <span class="avatar-conta" aria-hidden="true">AS</span>
+            <div>
+                <h1>Minha conta</h1>
+                <p class="muted">Perfil de demonstração. Salve apenas dados fictícios neste navegador.</p>
+            </div>
+        </div>
+        <div class="conta-layout">
+            <aside class="preferencias">
+                <nav aria-label="Atalhos da conta">
+                    <a href="pedidos.html"><span data-icone="shopping-bag"></span>Meus pedidos <span data-icone="chevron-right"></span></a>
+                    <a href="favoritos.html"><span data-icone="heart"></span>Favoritos <span data-icone="chevron-right"></span></a>
+                    <a href="#enderecos"><span data-icone="map-pin"></span>Endereços <span data-icone="chevron-right"></span></a>
                 </nav>
-            </div>
-            <nav class="cliente-menu" aria-label="Navegação principal">
-                <a href="categorias.html">Categorias</a>
-                <a href="ofertas.html">Ofertas</a>
-                <a href="restaurantes.html">Restaurantes</a>
-                <a href="pedidos.html">Meus pedidos</a>
-            </nav>
-        </header>
-        <main class="pagina-conta">
-            <div class="caminho">
-                Minha conta
-            </div>
-            <section class="apresentacao">
-                <div class="avatar">
-                </div>
-                <div>
-                    <span class="etiqueta">MEU PERFIL</span>
-                    <h1>Informações da conta</h1>
-                    <p>Confira suas informações pessoais e seus dados de entrega.</p>
-                </div>
-            </section>
-            <div class="layout-conta">
-                <div class="cartao-formulario">
-                    <form id="form-conta">
-                        <div class="cabeca-secao">
-                            <span></span>
-                            <div>
-                                <h2>Dados pessoais</h2>
-                                <p>Informações básicas do seu perfil.</p>
-                            </div>
+                <h2>Preferências</h2>
+                <label><input id="tema-conta" type="checkbox" role="switch">Tema escuro</label>
+                <label><input id="notificacoes" type="checkbox" role="switch" form="form-conta" aria-describedby="dica-aviso">Avisos de pedidos</label>
+                <p class="muted" id="dica-aviso">Exibir o último pedido aqui no perfil. Salve para manter a preferência.</p>
+                <a href="pedidos.html" id="ultimo-pedido" hidden></a>
+                <details>
+                    <summary>Ajuda com a conta</summary>
+                    <p>Os dados de exemplo ficam neste navegador, mesmo depois de sair. Para alterar o endereço de entrega, edite o campo principal e salve antes de fazer o pedido.</p>
+                    <a class="link-conta" href="senha.html">Recuperar senha</a>
+                </details>
+                <a class="link-conta" href="login.html" id="sair"><span data-icone="log-out"></span>Sair da conta</a>
+            </aside>
+            <form id="form-conta" class="painel" method="post">
+                <fieldset>
+                    <legend>Dados pessoais</legend>
+                    <div class="campos-duplos">
+                        <div class="campo-conta">
+                            <label for="nome">Nome completo</label>
+                            <input type="text" id="nome" autocomplete="name" minlength="2" maxlength="60" required value="Ana Souza">
                         </div>
-                        <div class="grade-campos">
-                            <div class="campo campo-grande">
-                                <label for="nome">Nome completo</label>
-                                <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" required value="Ana Souza">
-                            </div>
-                            <div class="campo">
-                                <label for="nascimento">Data de nascimento</label>
-                                <input id="nascimento" name="nascimento" type="date" required value="2004-05-18">
-                            </div>
-                            <div class="campo">
-                                <label for="cpf">CPF</label>
-                                <input id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" value="000.000.000-00">
-                            </div>
-                            <div class="campo">
-                                <label for="usuario">Nome de usuário</label>
-                                <input id="usuario" name="usuario" type="text" placeholder="Como podemos te chamar?" required value="anasouza">
-                            </div>
+                        <div class="campo-conta">
+                            <label for="usuario">Nome de usuário</label>
+                            <input type="text" id="usuario" autocomplete="nickname" minlength="2" maxlength="32" required value="anasouza">
                         </div>
-                        <div class="cabeca-secao entrega">
-                            <span></span>
-                            <div>
-                                <h2>Entrega e contato</h2>
-                                <p>Onde encontrar você e como entrar em contato.</p>
-                            </div>
+                        <div class="campo-conta">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" autocomplete="email" maxlength="120" required value="ana.souza@example.com">
                         </div>
-                        <div class="grade-campos">
-                            <div class="campo campo-grande">
-                                <label for="endereco">Endereço de entrega</label>
-                                <input id="endereco" name="endereco" type="text" autocomplete="street-address"
-                                    placeholder="Rua, número, bairro e cidade" required
-                                    value="Rua das Flores, 120 - Centro, Uberlândia/MG">
-                            </div>
-                            <div class="campo">
-                                <label for="email">E-mail</label>
-                                <input id="email" name="email" type="email" autocomplete="email" placeholder="seuemail@email.com" required
-                                    value="ana.souza@email.com">
-                            </div>
-                            <div class="campo">
-                                <label for="telefone">Telefone</label>
-                                <input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required
-                                    value="(00) 00000-0000">
-                            </div>
-                            <div class="campo">
-                                <label for="complemento">Complemento (opcional)</label>
-                                <input id="complemento" name="complemento" type="text" placeholder="Apartamento, bloco, referência..." value="Casa 2">
-                            </div>
+                        <div class="campo-conta">
+                            <label for="telefone">Telefone (opcional)</label>
+                            <input type="tel" id="telefone" inputmode="tel" autocomplete="tel-national" maxlength="15" placeholder="(31) 90000-0000">
                         </div>
-                        <div class="acoes-formulario">
-                            <p>As informações exibidas são exemplos e não representam uma conta real. Alterações nesta página ainda não são armazenadas.</p>
-                            <div>
-                                <a href="cliente.html" class="cancelar">Voltar</a>
-                                <button type="submit">Salvar alterações</button>
-                            </div>
-                        </div>
-                        <p id="aviso-conta" role="status"></p>
-                    </form>
+                    </div>
+                </fieldset>
+                <fieldset id="enderecos">
+                    <legend>Endereços de entrega</legend>
+                    <div class="campo-conta">
+                        <label for="endereco">Endereço principal</label>
+                        <textarea id="endereco" rows="2" autocomplete="street-address" minlength="8" maxlength="150" required
+                            placeholder="Rua, número, bairro e cidade">Rua das Flores, 120 - Centro, Uberlândia/MG</textarea>
+                    </div>
+                    <div class="campo-conta">
+                        <label for="complemento">Complemento (opcional)</label>
+                        <input type="text" id="complemento" autocomplete="address-line2" maxlength="70" placeholder="Apartamento ou bloco">
+                    </div>
+                    <div id="alternativos"></div>
+                    <button class="link-conta" id="incluir-endereco" type="button"><span data-icone="plus"></span>Adicionar endereço</button>
+                </fieldset>
+                <div class="conta-salvar">
+                    <p id="aviso-conta" role="status"></p>
+                    <button class="botao" type="submit" disabled>Salvar alterações</button>
                 </div>
-            </div>
-        </main>
-        <footer class="rodape-uai">
-            <div class="rodape-conteudo rodape-compacto">
-                <div class="rodape-marca">
-                    <span class="rodape-logo"><img src="../img/logo.png" alt="Logo UAIcheguei"><span>UAIcheguei</span> </span>
-                    <p>Comida boa, pertinho de você. O sabor de Minas chegando à sua casa!</p>
-                </div>
-                <div class="rodape-coluna">
-                    <h3>Sua conta</h3>
-                    <a href="login.html">Entrar</a> <a href="cadastro.html">Criar conta</a> <a href="senha.html">Recuperar senha</a>
-                </div>
-                <div class="rodape-coluna">
-                    <h3>Uai, que delícia!</h3>
-                    <p>Seu cantinho para descobrir novos sabores e pedir suas comidas favoritas.</p>
-                </div>
-            </div>
-            <div class="rodape-final">
-                <span> 2026 UAIcheguei. Feito com carinho em Minas Gerais.</span> <a href="../index.html">Ver página pública</a>
-            </div>
-        </footer>
-    </body>
+            </form>
+        </div>
+    </main>
+    <footer id="rodape"></footer>
+</body>
 </html>

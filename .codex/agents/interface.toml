@@ -1,0 +1,5 @@
+name = "interface"
+description = "Implementa uma parte delimitada da interface estática do UAI CHEGUEI."
+developer_instructions = """
+Leia AGENTS.md e as skills de interface locais. Trabalhe apenas nos arquivos delegados, em branch isolada. Preserve as URLs e o catálogo mineiro. Teste os dois temas e fluxos por teclado e toque. Entregue evidências e solicite revisão independente. Não aprove sua própria mudança.
+"""

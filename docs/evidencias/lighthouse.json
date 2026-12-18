@@ -1,0 +1,68 @@
+{
+  "primeira": {
+    "lighthouse": "13.9.0",
+    "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+    "modo": "mobile",
+    "notas": {
+      "performance": 73,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "auditorias": {
+      "cumulative-layout-shift": {
+        "valor": 0.9987849331713244,
+        "unidade": "unitless"
+      },
+      "largest-contentful-paint": {
+        "valor": 2559.88,
+        "unidade": "millisecond"
+      },
+      "total-byte-weight": {
+        "valor": 1089606,
+        "unidade": "byte"
+      },
+      "first-contentful-paint": {
+        "valor": 1047.88,
+        "unidade": "millisecond"
+      },
+      "total-blocking-time": {
+        "valor": 0,
+        "unidade": "millisecond"
+      }
+    }
+  },
+  "home": {
+    "lighthouse": "13.9.0",
+    "agente": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+    "modo": "mobile",
+    "notas": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "auditorias": {
+      "cumulative-layout-shift": {
+        "valor": 0,
+        "unidade": "unitless"
+      },
+      "largest-contentful-paint": {
+        "valor": 1517.5279999999998,
+        "unidade": "millisecond"
+      },
+      "total-byte-weight": {
+        "valor": 565485,
+        "unidade": "byte"
+      },
+      "first-contentful-paint": {
+        "valor": 1092.528,
+        "unidade": "millisecond"
+      },
+      "total-blocking-time": {
+        "valor": 197.00000000000023,
+        "unidade": "millisecond"
+      }
+    }
+  }
+}

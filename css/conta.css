@@ -1,0 +1,373 @@
+/* Formulários de acesso e preferências locais */
+.acesso-layout,
+.conta-layout,
+.acesso-formulario form,
+#form-conta,
+.campos-duplos,
+#alternativos:not(:empty),
+.conta-salvar {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.acesso-layout {
+  max-width: 1040px;
+  margin-block: clamp(1rem, 5vh, 3rem);
+  gap: 0;
+  border-radius: var(--raio);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra);
+}
+
+.acesso-formulario {
+  min-width: 0;
+  align-self: center;
+  padding: clamp(1.2rem, 5vw, 4.2rem);
+}
+
+.acesso-formulario > .muted {
+  margin: 0.5rem 0 1.5rem;
+  max-width: 48ch;
+}
+
+.acesso-links {
+  margin-top: 1.25rem;
+  text-align: center;
+  border-top: 1px solid var(--borda);
+  padding-top: 0.75rem;
+}
+
+.acesso-arte {
+  display: none;
+  background: var(--primaria) url("../img/fundo-acesso.webp") center / cover;
+  border-radius: 0 var(--raio) var(--raio) 0;
+  place-items: center;
+}
+
+.acesso-arte img {
+  width: min(55%, 240px);
+  height: auto;
+  border-radius: 50%;
+  padding: 2%;
+  background: white;
+  box-shadow: var(--sombra);
+}
+
+#mensagem:empty,
+#aviso-conta:empty {
+  display: none;
+}
+
+.acesso fieldset,
+.conta fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.acesso legend,
+.conta legend {
+  margin-bottom: 1rem;
+  font-weight: 700;
+  padding: 0;
+}
+
+.campo-conta {
+  min-width: 0;
+}
+.campo-conta label {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 650;
+  margin-bottom: 0.35rem;
+}
+
+.campo-conta :is(input, select, textarea) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 0.7rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 78%, var(--superficie));
+  color: var(--texto);
+  font-size: 1rem;
+  background-color: var(--superficie);
+}
+
+.campo-conta textarea {
+  resize: vertical;
+  field-sizing: content;
+}
+.campo-conta :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.campo-conta :is(input, textarea):focus {
+  border-color: var(--destaque);
+}
+.campo-conta :is(input, textarea)[aria-invalid="true"] {
+  border-color: var(--erro);
+}
+
+.controle-conta {
+  position: relative;
+}
+.controle-conta > span,
+.controle-conta button {
+  position: absolute;
+  inset-block: 0;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.controle-conta > span {
+  pointer-events: none;
+}
+.controle-conta button {
+  right: 0;
+  border-radius: 0.7rem;
+}
+.controle-conta button:hover {
+  color: var(--destaque);
+}
+.controle-conta > span + input {
+  padding-left: 2.6rem;
+}
+.controle-conta:has(button) :is(input, textarea) {
+  padding-right: 2.75rem;
+}
+
+.link-conta,
+.preferencias nav a,
+.preferencias label,
+#ultimo-pedido {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.link-conta,
+#ultimo-pedido {
+  color: var(--destaque);
+  overflow-wrap: anywhere;
+}
+
+.link-conta:hover,
+#ultimo-pedido:hover {
+  text-decoration: underline;
+}
+.link-conta.esqueci {
+  justify-self: end;
+  margin-block: -0.85rem -0.4rem;
+}
+.link-conta span,
+.preferencias nav span,
+#resultado span {
+  display: inline-flex;
+}
+.erro-conta,
+#mensagem {
+  color: var(--erro);
+  font-weight: 600;
+}
+.erro-conta {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+#seguranca {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+#forca {
+  width: 6rem;
+}
+#resultado {
+  margin-top: 1.5rem;
+}
+#resultado .icone {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--sucesso);
+}
+#resultado .muted {
+  margin-block: 0.65rem 1.5rem;
+}
+#nova-senha .campo-conta + .campo-conta {
+  margin-top: 1rem;
+}
+
+/* Perfil */
+.conta {
+  max-width: 1100px;
+  padding-block: clamp(1.4rem, 4vw, 3.25rem);
+}
+.titulo-conta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.avatar-conta {
+  flex: none;
+  width: clamp(3rem, 7vw, 4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 750;
+  color: var(--destaque);
+  background: var(--suave);
+}
+
+.conta-layout {
+  gap: 1.75rem;
+  align-items: start;
+}
+.preferencias {
+  min-width: 0;
+}
+.preferencias nav {
+  display: grid;
+}
+.preferencias nav a {
+  gap: 0.8rem;
+}
+.preferencias nav a:hover,
+.preferencias summary:hover {
+  color: var(--destaque);
+}
+.preferencias nav span:last-child {
+  margin-inline-start: auto;
+}
+.preferencias h2,
+.preferencias details,
+#enderecos,
+.conta-salvar {
+  border-top: 1px solid var(--borda);
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+}
+
+.preferencias h2 {
+  font-size: 1.1rem;
+}
+.preferencias label {
+  cursor: pointer;
+  width: 100%;
+}
+.preferencias input {
+  margin: 0;
+  appearance: none;
+  display: grid;
+  align-content: center;
+  width: 38px;
+  height: 22px;
+  border-radius: 22px;
+  background-color: var(--muted);
+  padding: 3px;
+  cursor: pointer;
+}
+.preferencias input::before {
+  content: "";
+  width: 16px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--superficie);
+  transition: transform var(--curta);
+}
+.preferencias input:checked {
+  background-color: var(--destaque);
+}
+.preferencias input:checked::before {
+  transform: translateX(16px);
+}
+
+@media (forced-colors: active) {
+  .preferencias input {
+    appearance: auto;
+  }
+  .preferencias input::before {
+    display: none;
+  }
+}
+.preferencias details {
+  padding-block: 0.4rem;
+}
+.preferencias summary {
+  padding-block: 0.7rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+.preferencias p,
+#aviso-conta {
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+.conta legend {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+#enderecos {
+  scroll-margin-top: 7rem;
+  margin-top: 0;
+}
+#enderecos legend {
+  float: left;
+  width: 100%;
+}
+#enderecos .campo-conta {
+  clear: left;
+}
+#enderecos > .campo-conta + .campo-conta,
+#alternativos:not(:empty) {
+  margin-top: 1rem;
+}
+#incluir-endereco {
+  margin-top: 0.45rem;
+}
+.conta-salvar {
+  align-items: center;
+  margin-top: 0;
+}
+
+@media (min-width: 540px) {
+  .campos-duplos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .conta-salvar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .conta-salvar button {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 860px) {
+  .acesso-layout {
+    grid-template-columns: 56% 44%;
+    min-height: min(660px, 78svh);
+  }
+  .acesso-arte {
+    display: grid;
+  }
+  .conta-layout {
+    grid-template-columns: minmax(225px, 26%) minmax(0, 1fr);
+    gap: 5%;
+  }
+}

@@ -1,10 +1,26 @@
-# UAIcheguei — Front-end rules
+# UAI CHEGUEI
 
-Before changing the interface, read `.agents/skills/frontend-design/SKILL.md` and `.agents/skills/web-design-guidelines/SKILL.md`.
+## Identidade, produto e arquitetura
 
-- Keep the current static HTML/CSS/JavaScript architecture unless a migration is explicitly requested.
-- Mobile-first is mandatory: check 320, 360, 390, 430, 768, 1024 and 1440 CSS-pixel widths.
-- Keep the light/dark theme, logo variants, contrast, keyboard focus and reduced-motion behavior consistent across every route.
-- Prefer CSS, native browser APIs and progressive enhancement over large runtime dependencies. Do not add WebGL/Three.js just for decoration.
-- Test key flows and check horizontal overflow; do not call a page responsive based only on its stylesheet.
-- Keep demo-only cart, checkout and dashboard data clearly labeled as local demonstration data.
+- Escreva **UAI CHEGUEI** e use português brasileiro. Preserve a culinária mineira, o catálogo e os ativos oficiais. O símbolo do topo alterna entre `img/logo-light.svg` e `img/logo-dark.svg`. O acesso usa também a ilustração original. Leia `.agents/skills/frontend-design/SKILL.md` e `.agents/skills/web-design-guidelines/SKILL.md` antes de mudar a interface.
+- Mantenha HTML, CSS e JavaScript estáticos, o índice na raiz e os caminhos relativos com a capitalização correta para o GitHub Pages em `/UAIcheguei/`. Teste URLs antigas, parâmetros de detalhes, links profundos e navegação pelo histórico do navegador.
+- Concentre os tokens e componentes comuns em `css/style.css`. Use DM Sans, laranja da marca, verde escuro e fundos neutros. Reserve o laranja vivo para ações, usando texto escuro sobre ele. Mantenha a hierarquia de títulos, o respiro, fotos proporcionais e o indicador de página ativa. Prefira ícones Lucide, sem emojis como controles, gradientes fortes, texto promocional genérico ou enfeites que prejudiquem a leitura.
+- Evite dependências duplicadas e código sem uso. Prefira APIs nativas, módulos com nomes claros e arquivos próprios legíveis para estudantes. Fixe versões, confira licenças e atualize recursos locais com `npm run vendor`. Carregue gráficos apenas nos painéis. Ao alterar a base offline, revise o escopo, a lista de recursos e a versão em `sw.js`.
+- Uma única fonte deve definir preços e produtos. Trabalhe em centavos inteiros, valide quantidades, estoque e cupons antes de confirmar e preserve o carrinho se a gravação falhar. Mantenha interoperáveis as chaves existentes. Teste dados inválidos, limite de armazenamento e concorrência entre abas.
+- Demonstração local em todas as áreas. Use dados fictícios. Não grave senhas, CPF, credenciais, cartões ou informações bancárias. Não envie dados pessoais a serviços externos. Use texto seguro no DOM e escape qualquer valor interpolado. Evite colocar buscas, perfis, pedidos e telas privadas no cache offline. Não anuncie autenticação, pagamento ou rastreamento reais.
+
+## Como trabalhar em equipe
+
+1. Leia a solicitação e audite a base antes de editar. Registre o SHA, o estado do Git, rotas, riscos e critérios de aceite. Preserve edições do usuário. Crie branch de trabalho e, quando disponíveis, worktrees por domínio.
+2. A coordenação divide os arquivos e os contratos. Use subagentes nativos quando disponíveis, de preferência três ou quatro ativos por rodada. Combine produto, arquitetura e arte na definição das mudanças. Separe vitrine, compras, conta e painéis por responsabilidade. Não permita escritores simultâneos no mesmo arquivo. Se não houver subagentes, documente a limitação e faça etapas separadas.
+3. Implemente e teste cada parte, integre progressivamente e faça nova regressão. O implementador nunca aprova sozinho o próprio código. A revisão independente examina lógica, segurança, dependências, acessibilidade e evidências. QA percorre fluxos reais e compara capturas. Auditores trabalham sem editar os arquivos avaliados.
+4. O auditor final pode vetar a entrega. Toda rejeição abre uma correção com severidade, passos para reproduzir, esperado e observado, responsável, novo teste e nova revisão independente. Registre também as limitações e testes não realizados. Nunca invente evidências ou declare sucesso com problemas graves.
+5. Nunca faça force push, sobrescreva a principal ou altere permissões do ambiente. Solicite decisão humana para migrações arquiteturais, retirada de funcionalidade relevante, identidade substancialmente diferente, novas despesas, operações destrutivas, exposição de dados privados, integrações que tratem dados pessoais e publicação na principal. Mantenha commits por etapa e documente como reverter.
+
+## Verificação e decisão
+
+- Use `npm ci`, instale os navegadores do Playwright e execute `npm test`. Adicione regressão para cada falha relevante. Rode `npm run matriz` para capturas e dimensões. Examine todas as páginas nos modos claro e escuro, com 320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440 e 1920 px. Teste Chromium, Firefox e WebKit quando disponíveis.
+- Valide console, links, ícones, imagens, estados vazios e de erro, filtros combinados, teclado, favoritos, quantidades, centavos, notas, cupons, endereços, confirmação, repetição, cadastro de maior de idade, acesso por perfil e recuperação. Verifique gráficos, metas, ganhos, relatórios, disponibilidades, menus e ações dos três painéis. Cada botão precisa agir ou explicar sua limitação.
+- Use WCAG 2.2 AA como referência. Verifique rótulos, avisos, contraste, navegação por Tab, retorno de foco em diálogos, movimento reduzido, toque próximo de 44 px e áreas seguras. Tema aplicado antes da pintura, sol no claro, lua no escuro, persistência e preferência inicial do sistema. Evite deslocamentos de layout. Confira a aplicação offline e a invalidação do cache. Alvos no Lighthouse são 90 para desempenho e SEO, 95 para acessibilidade e boas práticas.
+- P0 impede uso, perde dados ou expõe segredos. P1 quebra uma função essencial, o tema ou o uso móvel. Ambos bloqueiam aprovação. Corrija P2 ou justifique a limitação. Registre refinamentos P3. Classifique como APROVADO, APROVADO COM RESSALVAS ou REPROVADO. Verificação obrigatória ausente implica reprovação.
+- Justifique notas qualitativas de 0 a 100 com evidências. Pesos de visual e funcionalidades são 20% cada, experiência e responsividade 15% cada, código 10%, desempenho, acessibilidade, segurança e identidade 5% cada. Aprovação exige média mínima 90, categorias com pelo menos 80 e funções e responsividade com pelo menos 90. Registre o que não foi verificado sem dar nota fictícia. Nota não dispensa testes nem vence veto.
