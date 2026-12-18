@@ -1,3 +1,5 @@
+import { iniciarBusca } from "./busca.js";
+import { alternarTema, interromperTransicao } from "./transicao-tema.js";
 import {
     icone,
     ler,
@@ -133,10 +135,13 @@ navegacao();
 tema(document.documentElement.dataset.tema === "escuro");
 atualizar();
 document.addEventListener("click", (event) => {
-    if (event.target.closest("[data-tema-toggle]")) {
+    const botaoTema = event.target.closest("[data-tema-toggle]");
+    if (botaoTema) {
         const escuro = document.documentElement.dataset.tema !== "escuro";
-        tema(escuro);
-        salvar(chaveTema, escuro ? "dark" : "light");
+        alternarTema(botaoTema, escuro, () => {
+            tema(escuro);
+            salvar(chaveTema, escuro ? "dark" : "light");
+        });
     }
     const btn = event.target.closest("[data-favorito]");
     if (btn) {
@@ -162,7 +167,10 @@ window.addEventListener("pageshow", (evento) => {
     atualizar();
 });
 window.addEventListener("storage", (e) => {
-    if (e.key === chaveTema) tema(ler(chaveTema, "light") === "dark");
+    if (e.key === chaveTema) {
+        interromperTransicao();
+        tema(ler(chaveTema, "light") === "dark");
+    }
     document.dispatchEvent(new CustomEvent("dados", { detail: e.key }));
 });
 function conexao() {
@@ -178,10 +186,7 @@ function conexao() {
 window.addEventListener("online", conexao);
 window.addEventListener("offline", conexao);
 conexao();
-if (!compacta) {
-    const { iniciarBusca } = await import("./busca.js");
-    iniciarBusca();
-}
+if (!compacta) iniciarBusca();
 
 document.addEventListener("focusin", (evento) => {
     const alvo = evento.target;

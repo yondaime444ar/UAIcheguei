@@ -9,6 +9,7 @@ on:
     branches:
       - modernizacao/uai-v1
       - modernizacao-uai-cheguei
+      - feat/tema-brasa-aurora
   workflow_dispatch:
 
 permissions:
