@@ -245,6 +245,29 @@ a.botao:active {
   }
 }
 
+/* O tema de destino chega pronto a cada ponto revelado pela borda. */
+:root[data-transicao-tema] body,
+:root[data-transicao-tema] body * {
+  transition: none;
+}
+.tema-anterior,
+canvas[data-efeito-tema] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none;
+  contain: strict;
+  overflow: hidden;
+}
+.tema-anterior {
+  will-change: clip-path;
+}
+canvas[data-efeito-tema] {
+  z-index: 101;
+}
+
 /* Reserve o espaço do menu antes de iniciar os módulos. */
 #topo:empty {
   min-height: 79px;

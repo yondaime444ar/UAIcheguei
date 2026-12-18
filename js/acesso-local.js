@@ -223,7 +223,10 @@ function prepararPreferencias(perfil) {
     };
     sincronizar();
     document.addEventListener("tema", sincronizar);
-    tema.addEventListener("change", () => document.querySelector("#topo [data-tema-toggle]").click());
+    tema.addEventListener("change", () => {
+        document.querySelector("#topo [data-tema-toggle]").click();
+        sincronizar();
+    });
 
     const notificacoes = porId("notificacoes");
     const aviso = porId("ultimo-pedido");

@@ -1,13 +1,15 @@
 // Atualize a versão quando mudar a base offline. Cada instalação fica restrita ao escopo do Pages.
 const escopo = self.registration.scope;
 const prefixo = "uaicheguei:" + escopo + ":";
-const versao = prefixo + "v4";
+const versao = prefixo + "v5";
 const essenciais = [
     "index.html",
     "paginas/cliente.html",
     "paginas/offline.html",
     "css/style.css",
     "js/tema.js",
+    "js/transicao-tema.js",
+    "js/fornalha.js",
     "js/uai-enhancements.js",
     "js/dados.js",
     "js/busca.js",
