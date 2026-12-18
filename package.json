@@ -5,7 +5,8 @@
   "description": "Plataforma acadêmica de delivery • UAI CHEGUEI",
   "scripts": {
     "test": "playwright test",
-    "vendor": "node scripts/vendor.cjs"
+    "vendor": "node scripts/vendor.cjs",
+    "matriz": "node tests/matriz.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
