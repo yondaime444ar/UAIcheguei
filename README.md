@@ -8,6 +8,8 @@ Projeto integrador do **1º DSB**. A turma desenvolveu uma plataforma de deliver
 
 [Início no celular](docs/capturas/inicio-celular.jpg) · [Cardápio](docs/capturas/cardapio.jpg) · [Acesso](docs/capturas/login-light-390.jpg) · [Proprietário](docs/capturas/restaurante-dark-1440.jpg) · [Entregador](docs/capturas/entregador-dark-390.jpg)
 
+[Ver a transição de tema em movimento](docs/capturas/brasa-e-aurora.webp) · [Interação, acessibilidade e desempenho](docs/TEMAS.md)
+
 ## Executar
 
 Com Node.js 22 ou superior, na raiz do projeto, execute o servidor local sem instalar dependências de produção.
@@ -43,6 +45,7 @@ O restaurante permite alterar metas e disponibilidade, editar produtos e categor
 | `css/style.css` | Tokens, temas, navegação, vitrine e adaptação à tela |
 | `css/{conta,compras,paineis}.css` | Estilos por atividade |
 | `js/tema.js`, `js/uai-enhancements.js` | Tema antes da pintura, topo, acessibilidade, avisos e favoritos |
+| `js/transicao-tema.js`, `js/fornalha.js` | Recorte da interface, chama, onda de luz e partículas |
 | `js/catalogo.js`, `js/dados.js`, `js/busca.js`, `js/vitrine.js` | Produtos, lojas, persistência, pesquisa e filtros |
 | `js/acesso-local.js`, `js/compras.js`, `js/paineis.js` | Formulários, pedido e painéis |
 | `img/`, `vendor/` | Fotos, ícones oficiais, bibliotecas, fonte e licenças |
