@@ -1,6 +1,6 @@
 import { icone, ler, salvar } from "./dados.js";
 
-const porId = id => document.getElementById(id);
+const porId = (id) => document.getElementById(id);
 const chaveSessao = "uaicheguei_sessao";
 const chavePerfil = "uaicheguei_profile_v1";
 
@@ -9,8 +9,11 @@ function validarNascimento(valor) {
     const hoje = new Date();
     const [ano, mes, dia] = valor.split("-").map(Number);
     const mesAtual = hoje.getMonth() + 1;
-    if (ano < 1900 || ano > hoje.getFullYear() ||
-        (ano === hoje.getFullYear() && (mes > mesAtual || (mes === mesAtual && dia > hoje.getDate())))) {
+    if (
+        ano < 1900 ||
+        ano > hoje.getFullYear() ||
+        (ano === hoje.getFullYear() && (mes > mesAtual || (mes === mesAtual && dia > hoje.getDate())))
+    ) {
         return "Informe uma data de nascimento válida, sem datas futuras.";
     }
     const fezAniversario = mes < mesAtual || (mes === mesAtual && dia <= hoje.getDate());
@@ -23,10 +26,14 @@ function erroCampo(campo) {
     const valor = campo.value.trim();
     if (!valor) return campo.required ? "Preencha este campo." : "";
     if (campo.id === "nascimento") return validarNascimento(valor);
-    if (campo.type === "email" && (campo.validity.typeMismatch || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(valor))) {
+    if (
+        campo.type === "email" &&
+        (campo.validity.typeMismatch || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(valor))
+    ) {
         return "Informe um e-mail válido, como nome@exemplo.com.";
     }
-    if (campo.maxLength > 0 && campo.value.length > campo.maxLength) return "Use até " + campo.maxLength + " caracteres.";
+    if (campo.maxLength > 0 && campo.value.length > campo.maxLength)
+        return "Use até " + campo.maxLength + " caracteres.";
     if (campo.minLength > valor.length) return "Use pelo menos " + campo.minLength + " caracteres.";
     if (campo.id === "confirmar-senha" && campo.value !== porId("senha").value) {
         return "As senhas não conferem.";
@@ -35,8 +42,9 @@ function erroCampo(campo) {
         return "Informe o DDD e o telefone com 10 ou 11 dígitos.";
     }
     if (campo.closest("#alternativos")) {
-        const repetido = [...document.querySelectorAll("#endereco, #alternativos textarea")]
-            .some(outro => outro !== campo && outro.value.trim().toLowerCase() === valor.toLowerCase());
+        const repetido = [...document.querySelectorAll("#endereco, #alternativos textarea")].some(
+            (outro) => outro !== campo && outro.value.trim().toLowerCase() === valor.toLowerCase(),
+        );
         if (repetido) return "Você já informou esse endereço.";
     }
     if (!campo.validity.valid) return "Confira o valor informado.";
@@ -67,9 +75,11 @@ function prepararFormulario(formulario, aoEnviar) {
         if (target.hasAttribute("aria-invalid")) mostrarErro(target, "");
         aviso.textContent = "";
     });
-    formulario.addEventListener("submit", evento => {
+    formulario.addEventListener("submit", (evento) => {
         evento.preventDefault();
-        for (const campo of formulario.querySelectorAll("input:enabled, select:enabled, textarea:enabled")) {
+        for (const campo of formulario.querySelectorAll(
+            "input:enabled, select:enabled, textarea:enabled",
+        )) {
             mostrarErro(campo, erroCampo(campo));
         }
         const primeiro = formulario.querySelector('[aria-invalid="true"]');
@@ -99,11 +109,16 @@ function prepararSenhas() {
     porId("senha").addEventListener("input", ({ target }) => {
         const valor = target.value;
         const criterios = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^a-zA-Z0-9\s]/];
-        const nivel = valor.trim().length < 8 ? 0 : criterios.filter(regra => regra.test(valor)).length;
+        const nivel = valor.trim().length < 8 ? 0 : criterios.filter((regra) => regra.test(valor)).length;
         porId("seguranca").hidden = !valor;
         porId("forca").value = nivel;
-        porId("seguranca").querySelector("span").textContent =
-            ["Muito curta", "Fraca", "Razoável", "Boa", "Forte"][nivel];
+        porId("seguranca").querySelector("span").textContent = [
+            "Muito curta",
+            "Fraca",
+            "Razoável",
+            "Boa",
+            "Forte",
+        ][nivel];
     });
 }
 
@@ -119,10 +134,14 @@ function entrar(enviar, aviso) {
     }
     enviar.disabled = true;
     enviar.textContent = "Entrando…";
-    window.addEventListener("pageshow", () => {
-        enviar.disabled = false;
-        enviar.textContent = "Entrar";
-    }, { once: true });
+    window.addEventListener(
+        "pageshow",
+        () => {
+            enviar.disabled = false;
+            enviar.textContent = "Entrar";
+        },
+        { once: true },
+    );
     window.location.assign(perfil + ".html");
 }
 
@@ -147,12 +166,14 @@ function prepararAcesso(formulario) {
     if (porId("nascimento")) {
         const hoje = new Date();
         porId("nascimento").max = [hoje.getFullYear(), hoje.getMonth() + 1, hoje.getDate()]
-            .map(numero => String(numero).padStart(2, "0")).join("-");
+            .map((numero) => String(numero).padStart(2, "0"))
+            .join("-");
     }
     prepararSenhas();
-    prepararFormulario(formulario, formulario.id === "form-login"
-        ? entrar
-        : enviar => concluirAcesso(formulario, enviar));
+    prepararFormulario(
+        formulario,
+        formulario.id === "form-login" ? entrar : (enviar) => concluirAcesso(formulario, enviar),
+    );
 }
 
 function prepararEnderecos(enderecos) {
@@ -182,7 +203,7 @@ function prepararEnderecos(enderecos) {
     }
 
     if (Array.isArray(enderecos)) {
-        enderecos.filter(item => typeof item === "string" && item.trim()).forEach(criarEndereco);
+        enderecos.filter((item) => typeof item === "string" && item.trim()).forEach(criarEndereco);
     }
     incluir.addEventListener("click", () => criarEndereco().focus());
 }
@@ -197,7 +218,9 @@ function formatarTelefone(campo) {
 
 function prepararPreferencias(perfil) {
     const tema = porId("tema-conta");
-    const sincronizar = () => { tema.checked = document.documentElement.dataset.tema === "escuro"; };
+    const sincronizar = () => {
+        tema.checked = document.documentElement.dataset.tema === "escuro";
+    };
     sincronizar();
     document.addEventListener("tema", sincronizar);
     tema.addEventListener("change", () => document.querySelector("#topo [data-tema-toggle]").click());
@@ -218,8 +241,13 @@ function prepararConta(formulario) {
     const perfil = ler(chavePerfil, {}) || {};
     const campos = ["nome", "usuario", "email", "telefone", "endereco", "complemento"];
     const avatar = () => {
-        document.querySelector(".avatar-conta").textContent =
-            porId("nome").value.trim().split(/\s+/).slice(0, 2).map(parte => parte[0]).join("").toUpperCase();
+        document.querySelector(".avatar-conta").textContent = porId("nome")
+            .value.trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((parte) => parte[0])
+            .join("")
+            .toUpperCase();
     };
     for (const campo of campos) {
         if (typeof perfil[campo] === "string") porId(campo).value = perfil[campo];
@@ -227,7 +255,7 @@ function prepararConta(formulario) {
     avatar();
     if (porId("telefone").value === "(00) 00000-0000") porId("telefone").value = "";
     formatarTelefone(porId("telefone"));
-    porId("telefone").addEventListener("input", evento => formatarTelefone(evento.target));
+    porId("telefone").addEventListener("input", (evento) => formatarTelefone(evento.target));
     prepararEnderecos(perfil.enderecos);
     prepararPreferencias(perfil);
 
@@ -238,18 +266,21 @@ function prepararConta(formulario) {
         sessao = null;
     }
     if (!sessao) porId("sair").textContent = "Entrar na conta";
-    else porId("sair").addEventListener("click", evento => {
-        try {
-            sessionStorage.removeItem(chaveSessao);
-        } catch {
-            evento.preventDefault();
-            porId("aviso-conta").textContent = "Não foi possível encerrar a sessão nesta aba.";
-        }
-    });
+    else
+        porId("sair").addEventListener("click", (evento) => {
+            try {
+                sessionStorage.removeItem(chaveSessao);
+            } catch {
+                evento.preventDefault();
+                porId("aviso-conta").textContent = "Não foi possível encerrar a sessão nesta aba.";
+            }
+        });
 
     prepararFormulario(formulario, (_, aviso) => {
-        const dados = Object.fromEntries(campos.map(campo => [campo, porId(campo).value.trim()]));
-        dados.enderecos = [...document.querySelectorAll("#alternativos textarea")].map(campo => campo.value.trim());
+        const dados = Object.fromEntries(campos.map((campo) => [campo, porId(campo).value.trim()]));
+        dados.enderecos = [...document.querySelectorAll("#alternativos textarea")].map((campo) =>
+            campo.value.trim(),
+        );
         dados.notificacoes = porId("notificacoes").checked;
         if (salvar(chavePerfil, dados)) {
             avatar();

@@ -1,4 +1,14 @@
-import { avisar, carrinho, chaveCarrinho as CARRINHO, escapar, icone, ler, moeda, produtos, salvar } from "./dados.js";
+import {
+    avisar,
+    carrinho,
+    chaveCarrinho as CARRINHO,
+    escapar,
+    icone,
+    ler,
+    moeda,
+    produtos,
+    salvar,
+} from "./dados.js";
 
 const PEDIDOS = "uaicheguei_demo_orders_v1";
 const CUPOM = "uaicheguei_cupom_v1";
@@ -6,20 +16,34 @@ const CUPONS = "uaicheguei_cupons_v1";
 const PERFIL = "uaicheguei_profile_v1";
 const etapas = ["Pedido recebido", "Pedido confirmado", "Em preparação", "Saiu para entrega", "Entregue"];
 const pagina = document.querySelector("#conteudo").dataset.pagina;
-const obter = id => document.getElementById(id);
-const produto = item => produtos.find(p =>
-    p.id === (item.id === "sorvete-de-chocolate" ? "sorvete" : item.id)
-);
-const disponivel = item => Boolean(produto(item)?.available);
-const texto = valor => typeof valor === "string" ? valor.trim() : "";
+const obter = (id) => document.getElementById(id);
+const produto = (item) =>
+    produtos.find((p) => p.id === (item.id === "sorvete-de-chocolate" ? "sorvete" : item.id));
+const disponivel = (item) => Boolean(produto(item)?.available);
+const texto = (valor) => (typeof valor === "string" ? valor.trim() : "");
 
 function pedidoValido(pedido) {
-    return pedido && texto(pedido.id) && Number.isFinite(Date.parse(pedido.createdAt))
-        && Number.isSafeInteger(pedido.totalCents) && pedido.totalCents > 0
-        && Array.isArray(pedido.items) && pedido.items.length
-        && pedido.items.every(item => item && texto(item.name) && texto(item.id)
-            && Number.isInteger(item.qty) && item.qty > 0 && item.qty <= 99
-            && Number.isSafeInteger(item.priceCents) && item.priceCents > 0 && item.priceCents < 100000000);
+    return (
+        pedido &&
+        texto(pedido.id) &&
+        Number.isFinite(Date.parse(pedido.createdAt)) &&
+        Number.isSafeInteger(pedido.totalCents) &&
+        pedido.totalCents > 0 &&
+        Array.isArray(pedido.items) &&
+        pedido.items.length &&
+        pedido.items.every(
+            (item) =>
+                item &&
+                texto(item.name) &&
+                texto(item.id) &&
+                Number.isInteger(item.qty) &&
+                item.qty > 0 &&
+                item.qty <= 99 &&
+                Number.isSafeInteger(item.priceCents) &&
+                item.priceCents > 0 &&
+                item.priceCents < 100000000,
+        )
+    );
 }
 
 function historico() {
@@ -33,16 +57,22 @@ function valorCupom(codigo, subtotal, frete) {
     if (codigo === "PRIMEIRACOMPRA") return historico().length ? 0 : Math.min(800, subtotal);
     const cupons = ler(CUPONS, []);
     if (!Array.isArray(cupons) || !/^[A-Z0-9]{4,16}$/.test(codigo)) return 0;
-    const cupom = cupons.find(c => c?.ativo === true && c.codigo === codigo);
+    const cupom = cupons.find((c) => c?.ativo === true && c.codigo === codigo);
     if (!Number.isInteger(cupom?.percentual) || cupom.percentual < 1 || cupom.percentual > 80) return 0;
-    return Math.round(subtotal * cupom.percentual / 100);
+    return Math.round((subtotal * cupom.percentual) / 100);
 }
 
 function calcular(itens, codigo = texto(ler(CUPOM, ""))) {
     const subtotal = itens.reduce((s, item) => s + item.priceCents * item.qty, 0);
-    const frete = Math.max(0, ...itens.map(item => item.fee));
+    const frete = Math.max(0, ...itens.map((item) => item.fee));
     const desconto = valorCupom(codigo, subtotal, frete);
-    return { subtotal, frete, desconto, codigo: desconto ? codigo : "", totalCents: subtotal + frete - desconto };
+    return {
+        subtotal,
+        frete,
+        desconto,
+        codigo: desconto ? codigo : "",
+        totalCents: subtotal + frete - desconto,
+    };
 }
 
 function resumo({ subtotal, frete, desconto, codigo, totalCents }) {
@@ -128,9 +158,11 @@ function mostrarCarrinho() {
             <h2>Resumo do pedido</h2>
             ${formularioCupom(valores)}
             ${resumo(valores)}
-            ${itens.every(disponivel)
-                ? `<a class="botao" href="pagamento.html">Continuar para entrega ${icone("arrow-right")}</a>`
-                : '<p class="compras-erro">Remova os itens indisponíveis para continuar.</p>'}
+            ${
+                itens.every(disponivel)
+                    ? `<a class="botao" href="pagamento.html">Continuar para entrega ${icone("arrow-right")}</a>`
+                    : '<p class="compras-erro">Remova os itens indisponíveis para continuar.</p>'
+            }
             <p class="muted">A simulação usa apenas a maior taxa de entrega, mesmo com várias lojas. Sem cobrança real.</p>
         </aside>`;
 }
@@ -140,8 +172,12 @@ function aplicarCupom(evento) {
     const campo = obter("cupom");
     const codigo = campo.value.trim().toUpperCase();
     if (!calcular(carrinho(), codigo).desconto) {
-        obter("erro-cupom").textContent = codigo === "PRIMEIRACOMPRA" ? "Válido apenas para a primeira compra."
-            : codigo === "FRETEGRATIS" ? "Seu pedido já tem frete grátis." : "Cupom inválido ou inativo.";
+        obter("erro-cupom").textContent =
+            codigo === "PRIMEIRACOMPRA"
+                ? "Válido apenas para a primeira compra."
+                : codigo === "FRETEGRATIS"
+                  ? "Seu pedido já tem frete grátis."
+                  : "Cupom inválido ou inativo.";
         campo.setAttribute("aria-invalid", "true");
         campo.focus();
         return;
@@ -194,7 +230,8 @@ function alterarCarrinho(evento) {
     if (!salvar(CARRINHO, itens)) return;
     mostrarCarrinho();
     const linha = document.querySelector(`[data-indice="${indice}"]`);
-    const alvo = linha.querySelector(`[data-acao="${acao}"]:enabled`) || linha.querySelector("button:enabled");
+    const alvo =
+        linha.querySelector(`[data-acao="${acao}"]:enabled`) || linha.querySelector("button:enabled");
     alvo.focus({ preventScroll: true });
     avisar(`Quantidade ${item.qty}. Total ${moeda(calcular(itens).totalCents)}.`);
 }
@@ -234,14 +271,18 @@ function iniciarCarrinho() {
 }
 
 function revisarItens(itens) {
-    return `<ul class="compras-revisao">${itens.map(item => `<li>
+    return `<ul class="compras-revisao">${itens
+        .map(
+            (item) => `<li>
         <div>
             <strong>${item.qty} × ${escapar(item.name)}</strong>
             <small>${escapar(texto(item.restaurant) || produto(item)?.restaurant || "Cardápio local")}</small>
             ${texto(item.note) ? `<small>Obs. ${escapar(item.note)}</small>` : ""}
         </div>
         <span>${moeda(item.priceCents * item.qty)}</span>
-    </li>`).join("")}</ul>`;
+    </li>`,
+        )
+        .join("")}</ul>`;
 }
 
 function preencherEntrega(campos) {
@@ -255,17 +296,22 @@ function preencherEntrega(campos) {
     campos.destino.add(new Option("Outro endereço", ""));
     function escolher() {
         campos.endereco.value = campos.destino.value;
-        campos.complemento.value = principal && campos.destino.value === principal ? texto(perfil.complemento) : "";
+        campos.complemento.value =
+            principal && campos.destino.value === principal ? texto(perfil.complemento) : "";
         campos.endereco.setCustomValidity("");
         if (!campos.destino.value) campos.endereco.focus();
     }
     escolher();
     campos.destino.addEventListener("change", escolher);
-    campos.endereco.addEventListener("input", () => { campos.destino.value = ""; });
+    campos.endereco.addEventListener("input", () => {
+        campos.destino.value = "";
+    });
 }
 
 function revisarEntrega(campos) {
-    const destino = [campos.endereco.value.trim(), campos.complemento.value.trim()].filter(Boolean).join(" · ");
+    const destino = [campos.endereco.value.trim(), campos.complemento.value.trim()]
+        .filter(Boolean)
+        .join(" · ");
     obter("revisao-entrega").innerHTML = `
         <p>${icone("map-pin")} <span>${escapar(destino || "Informe o endereço")}</span></p>
         <p>${icone("credit-card")} <span>${escapar(campos.metodo.value || "Escolha a forma de pagamento")}</span></p>`;
@@ -302,7 +348,7 @@ function confirmarPedido(formulario, itens, valores) {
         method: campos.metodo.value,
         stage: 0,
         items: itens,
-        ...valores
+        ...valores,
     };
     const botao = obter("uai-confirm-order");
     botao.disabled = true;
@@ -322,7 +368,7 @@ function confirmarPedido(formulario, itens, valores) {
         return;
     }
     salvar(CUPOM, "");
-    location.href = "confirmado.html";
+    location.href = "confirmado.html#" + pedido.id;
 }
 
 function iniciarPagamento() {
@@ -337,7 +383,9 @@ function iniciarPagamento() {
         obter("resumo-pagamento").innerHTML = revisarItens(itens) + resumo(valores);
         const restrito = !itens.every(disponivel);
         obter("uai-confirm-order").disabled = restrito || !itens.length;
-        obter("erro-pagamento").textContent = restrito ? "Há itens indisponíveis. Volte ao carrinho para removê-los." : "";
+        obter("erro-pagamento").textContent = restrito
+            ? "Há itens indisponíveis. Volte ao carrinho para removê-los."
+            : "";
         revisarEntrega(formulario.elements);
     }
     preencherEntrega(formulario.elements);
@@ -347,11 +395,13 @@ function iniciarPagamento() {
         revisarEntrega(formulario.elements);
     });
     formulario.addEventListener("change", () => revisarEntrega(formulario.elements));
-    formulario.addEventListener("submit", evento => {
+    formulario.addEventListener("submit", (evento) => {
         evento.preventDefault();
         const atuais = carrinho();
-        if (JSON.stringify(atuais) !== JSON.stringify(itens)
-            || JSON.stringify(calcular(atuais)) !== JSON.stringify(valores)) {
+        if (
+            JSON.stringify(atuais) !== JSON.stringify(itens) ||
+            JSON.stringify(calcular(atuais)) !== JSON.stringify(valores)
+        ) {
             atualizar();
             avisar("O carrinho mudou. Confira os valores antes de confirmar.");
             return;
@@ -366,18 +416,22 @@ function dadosRecibo(pedido) {
     const pagamento = `<p class="muted">Pagamento simulado · ${escapar(texto(pedido.method) || "Não informado")}</p>`;
     const { subtotal, frete, desconto } = pedido;
     // Pedidos anteriores à modernização guardavam apenas o total.
-    const detalhado = [subtotal, frete, desconto].every(v => Number.isSafeInteger(v) && v >= 0)
-        && subtotal + frete - desconto === pedido.totalCents;
-    const valores = detalhado ? resumo(pedido) : `<p class="compras-total">Total <strong>${moeda(pedido.totalCents)}</strong></p>`;
+    const detalhado =
+        [subtotal, frete, desconto].every((v) => Number.isSafeInteger(v) && v >= 0) &&
+        subtotal + frete - desconto === pedido.totalCents;
+    const valores = detalhado
+        ? resumo(pedido)
+        : `<p class="compras-total">Total <strong>${moeda(pedido.totalCents)}</strong></p>`;
     return `<div class="dados-recibo">${itens}${valores}${pagamento}</div>`;
 }
 
 function mostrarConfirmacao() {
-    const pedido = historico()[0];
+    const id = location.hash.slice(1);
+    const pedido = id ? historico().find((item) => item.id === id) : historico()[0];
     obter("simbolo-pedido").innerHTML = icone(pedido ? "circle-check" : "receipt");
     obter("confirmacao-texto").textContent = pedido
         ? `Pedido ${pedido.id} salvo para ${texto(pedido.name) || "você"}.`
-        : "Nenhum pedido salvo neste navegador.";
+        : "Recibo não encontrado neste navegador.";
     obter("recibo").innerHTML = pedido ? dadosRecibo(pedido) : "";
 }
 
@@ -386,17 +440,26 @@ function etapaAtual(pedido) {
 }
 
 function linhaDoTempo(etapa) {
-    return `<ol class="etapas" aria-label="Etapas da entrega simulada">${etapas.map((nome, i) => `
+    return `<ol class="etapas" aria-label="Etapas da entrega simulada">${etapas
+        .map(
+            (nome, i) => `
         <li class="${i <= etapa ? "atingida" : ""}" ${i === etapa ? 'aria-current="step"' : ""}>
             <span>${i < etapa ? icone("check") : i + 1}</span>
             ${nome}
-        </li>`).join("")}</ol>`;
+        </li>`,
+        )
+        .join("")}</ol>`;
 }
 
 function cartaoPedido(pedido, indice) {
     const etapa = etapaAtual(pedido);
-    const nomes = pedido.items.map(item => texto(item.restaurant) || produto(item)?.restaurant || "Cardápio local");
-    const data = new Date(pedido.createdAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+    const nomes = pedido.items.map(
+        (item) => texto(item.restaurant) || produto(item)?.restaurant || "Cardápio local",
+    );
+    const data = new Date(pedido.createdAt).toLocaleString("pt-BR", {
+        dateStyle: "short",
+        timeStyle: "short",
+    });
     return `<article class="painel pedido-local" data-indice="${indice}">
         <div class="compras-titulo">
             <div>
@@ -420,10 +483,12 @@ function cartaoPedido(pedido, indice) {
 
 function mostrarPedidos() {
     const pedidos = historico();
-    const entregues = pedidos.filter(p => etapaAtual(p) === etapas.length - 1).length;
-    obter("historico").innerHTML = pedidos.length ? `
+    const entregues = pedidos.filter((p) => etapaAtual(p) === etapas.length - 1).length;
+    obter("historico").innerHTML = pedidos.length
+        ? `
         <p class="muted">${pedidos.length} no total · ${pedidos.length - entregues} em andamento · ${entregues} com entrega concluída</p>
-        ${pedidos.map(cartaoPedido).join("")}` : vazio(true);
+        ${pedidos.map(cartaoPedido).join("")}`
+        : vazio(true);
 }
 
 function repetirPedido(pedido) {
@@ -431,15 +496,23 @@ function repetirPedido(pedido) {
     for (const item of pedido.items) {
         const p = produto(item);
         if (!p?.available) return avisar("Há itens indisponíveis. Escolha outros no cardápio.");
-        const existente = itens.find(i => i.id === p.id);
+        const existente = itens.find((i) => i.id === p.id);
         if (existente) {
+            if (texto(existente.note) !== texto(item.note))
+                return avisar("Confira as observações do prato no carrinho antes de repetir.");
             if (existente.qty + item.qty > 99) return avisar("Limite de 99 unidades por produto.");
             existente.qty += item.qty;
         } else {
             itens.push({
-                id: p.id, name: p.name, restaurant: p.restaurant, image: p.image,
-                category: p.category, fee: p.fee, priceCents: p.price,
-                qty: item.qty, note: texto(item.note)
+                id: p.id,
+                name: p.name,
+                restaurant: p.restaurant,
+                image: p.image,
+                category: p.category,
+                fee: p.fee,
+                priceCents: p.price,
+                qty: item.qty,
+                note: texto(item.note),
             });
         }
     }
@@ -454,13 +527,15 @@ function alterarPedido(evento) {
     if (!pedido) return mostrarPedidos();
     if (botao.dataset.acao === "repetir") return repetirPedido(pedido);
     const dados = ler(PEDIDOS, []);
-    const atual = Array.isArray(dados) && dados.find(p => p?.id === pedido.id);
+    const atual = Array.isArray(dados) && dados.find((p) => p?.id === pedido.id);
     if (!atual || etapaAtual(atual) !== etapaAtual(pedido)) return mostrarPedidos();
     atual.stage = Math.min(etapas.length - 1, etapaAtual(atual) + 1);
     if (!salvar(PEDIDOS, dados)) return;
     mostrarPedidos();
     const cartao = document.querySelector(`[data-indice="${indice}"]`);
-    (cartao.querySelector('[data-acao="avancar"]') || cartao.querySelector("button")).focus({ preventScroll: true });
+    (cartao.querySelector('[data-acao="avancar"]') || cartao.querySelector("button")).focus({
+        preventScroll: true,
+    });
     avisar(`Simulação atualizada. ${etapas[atual.stage]}.`);
 }
 
@@ -483,7 +558,13 @@ function iniciar() {
 }
 
 const atualizar = iniciar();
-window.addEventListener("pageshow", evento => { if (evento.persisted) atualizar(); });
-window.addEventListener("storage", evento => {
-    if (evento.key === null || [CARRINHO, PEDIDOS, CUPOM, CUPONS, "uaicheguei_indisponiveis_v1"].includes(evento.key)) atualizar();
+window.addEventListener("pageshow", (evento) => {
+    if (evento.persisted) atualizar();
+});
+window.addEventListener("storage", (evento) => {
+    if (
+        evento.key === null ||
+        [CARRINHO, PEDIDOS, CUPOM, CUPONS, "uaicheguei_indisponiveis_v1"].includes(evento.key)
+    )
+        atualizar();
 });
