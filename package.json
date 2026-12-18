@@ -2,7 +2,7 @@
   "name": "uaicheguei",
   "version": "1.0.0",
   "private": true,
-  "description": "Plataforma acadêmica de delivery - UAIcheguei",
+  "description": "Plataforma acadêmica de delivery • UAI CHEGUEI",
   "scripts": {
     "test": "playwright test",
     "vendor": "node scripts/vendor.cjs"
