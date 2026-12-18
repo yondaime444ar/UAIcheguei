@@ -21,7 +21,7 @@ function card(p) {
     const desconto = p.previous ? Math.round(((p.previous - p.price) / p.previous) * 100) : 0;
     return `<article class="uai-product-wrap">
  <a class="prato" href="${pagina(p.href)}"><div class="foto">
- <img width="400" height="246" src="${imagem(p.image)}" alt="" loading="lazy">
+ <img width="400" height="246" src="${imagem(p.image.replace("img/", "img/card-"))}" alt="" loading="lazy">
  ${desconto ? `<span>−${desconto}%</span>` : ""}</div>
  <div class="resumo">
  <small>${destacar(p.restaurant, q)}</small>

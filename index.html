@@ -1,54 +1,105 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Delivery de comida mineira | UAI CHEGUEI</title>
-  <meta name="description" content="Descubra comida mineira, lanches, quitandas e restaurantes em Uberlândia. Explore ofertas e monte um pedido demonstrativo no UAI CHEGUEI.">
-  <meta name="theme-color" content="#112221">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Delivery de comida mineira | UAI CHEGUEI</title>
+    <meta
+      name="description"
+      content="Descubra comida mineira, lanches, quitandas e restaurantes em Uberlândia. Explore ofertas e monte um pedido demonstrativo no UAI CHEGUEI."
+    />
+    <meta name="theme-color" content="#112221" />
 
-  <meta property="og:title" content="Delivery de comida mineira | UAI CHEGUEI">
-  <meta property="og:description" content="Descubra comida mineira, lanches, quitandas e restaurantes em Uberlândia. Explore ofertas e monte um pedido demonstrativo no UAI CHEGUEI.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://yondaime444ar.github.io/UAIcheguei/img/feijao-tropeiro.jpg">
-  <link rel="icon" href="img/logo-light.svg">
-  <link rel="manifest" href="manifest.webmanifest">
-  <script src="js/tema.js"></script>
-  <link rel="preload" href="vendor/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/uai-enhancements.js"></script>
-  <script type="module" src="js/vitrine.js"></script>
-</head>
-<body>
-  <header id="topo"></header>
-  <main id="conteudo" class="container vitrine" data-rota="index">
-    <section class="banner" aria-label="Destaque de Minas">
-<img src="img/feijao-tropeiro.webp" alt="Feijão-tropeiro com couve e linguiça" width="840" height="560" fetchpriority="high">
-<div class="chamada">
-<p>Direto de Minas</p>
-<h1>Bateu a fome?<br><span>Chegou no UAI.</span></h1>
-<a class="botao" href="paginas/cliente.html">Explorar cardápio <span data-seta></span></a>
-</div>
-<a class="legenda" href="paginas/tropeiro.html">Feijão-tropeiro <span data-seta></span></a>
-</section>
-<section><div class="linha-titulo"><h2>Categorias</h2><a href="paginas/categorias.html">Ver todas</a></div>
-<nav class="categorias" aria-label="Escolha uma categoria"><a href="paginas/mineiras.html"><img src="img/feijao-tropeiro.webp" width="92" height="92" alt="">Mineiras</a>
-<a href="paginas/lanches.html"><img src="img/hamburguer.webp" width="92" height="92" alt="">Lanches</a>
-<a href="paginas/pizzas.html"><img src="img/pizza-marguerita.webp" width="92" height="92" alt="">Pizzas</a>
-<a href="paginas/quitandas.html"><img src="img/pao-de-queijo.webp" width="92" height="92" alt="">Quitandas</a>
-<a href="paginas/massas.html"><img src="img/espaguete.webp" width="92" height="92" alt="">Massas</a>
-<a href="paginas/porcoes.html"><img src="img/batata-frita.webp" width="92" height="92" alt="">Porções</a>
-<a href="paginas/doces.html"><img src="img/bolo-chocolate.webp" width="92" height="92" alt="">Doces</a>
-<a href="paginas/acai.html"><img src="img/acai.webp" width="92" height="92" alt="">Açaí</a>
-<a href="paginas/bebidas.html"><img src="img/limonada.webp" width="92" height="92" alt="">Bebidas</a>
-<a href="paginas/sorvetes.html"><img src="img/sorvete.webp" width="92" height="92" alt="">Sorvetes</a></nav></section>
-<section id="ofertas" data-trilho="Ofertas do dia"></section>
-<aside class="cupom"><div><h2>Primeiro pedido?</h2><p>Use <strong>PRIMEIRACOMPRA</strong> no carrinho para descontar até R$ 8 na simulação.</p></div><a class="botao secundario" href="paginas/ofertas.html">Escolher uma oferta</a></aside>
-<section id="restaurantes" data-trilho="Restaurantes em destaque"></section>
-<section id="popular" data-trilho="Favoritos da casa"></section>
-<p class="nota">Demonstração acadêmica. Valores, avaliações e prazos ilustrativos. Não há vínculo comercial com os estabelecimentos.</p>
-    <noscript>Ative o JavaScript para consultar o cardápio e usar a demonstração.</noscript>
-  </main>
-  <footer id="rodape"></footer>
-</body>
+    <meta property="og:title" content="Delivery de comida mineira | UAI CHEGUEI" />
+    <meta
+      property="og:description"
+      content="Descubra comida mineira, lanches, quitandas e restaurantes em Uberlândia. Explore ofertas e monte um pedido demonstrativo no UAI CHEGUEI."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://yondaime444ar.github.io/UAIcheguei/img/feijao-tropeiro.jpg"
+    />
+    <link rel="icon" href="img/logo-light.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script src="js/tema.js"></script>
+    <link rel="preload" href="vendor/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/uai-enhancements.js"></script>
+    <script type="module" src="js/vitrine.js"></script>
+  </head>
+  <body>
+    <header id="topo"></header>
+    <main id="conteudo" class="container vitrine" data-rota="index">
+      <section class="banner" aria-label="Destaque de Minas">
+        <img
+          srcset="img/card-feijao-tropeiro.webp 520w, img/feijao-tropeiro.webp 840w"
+          sizes="(max-width: 760px) 58vw, 720px"
+          src="img/feijao-tropeiro.webp"
+          alt="Feijão-tropeiro com couve e linguiça"
+          width="840"
+          height="560"
+          fetchpriority="high"
+        />
+        <div class="chamada">
+          <p>Direto de Minas</p>
+          <h1>Bateu a fome?<br /><span>Chegou no UAI.</span></h1>
+          <a class="botao" href="paginas/cliente.html">Explorar cardápio <span data-seta></span></a>
+        </div>
+        <a class="legenda" href="paginas/tropeiro.html">Feijão-tropeiro <span data-seta></span></a>
+      </section>
+      <section>
+        <div class="linha-titulo">
+          <h2>Categorias</h2>
+          <a href="paginas/categorias.html">Ver todas</a>
+        </div>
+        <nav class="categorias" aria-label="Escolha uma categoria">
+          <a href="paginas/mineiras.html"
+            ><img src="img/cat-feijao-tropeiro.webp" width="92" height="92" alt="" />Mineiras</a
+          >
+          <a href="paginas/lanches.html"
+            ><img src="img/cat-hamburguer.webp" width="92" height="92" alt="" />Lanches</a
+          >
+          <a href="paginas/pizzas.html"
+            ><img src="img/cat-pizza-marguerita.webp" width="92" height="92" alt="" />Pizzas</a
+          >
+          <a href="paginas/quitandas.html"
+            ><img src="img/cat-pao-de-queijo.webp" width="92" height="92" alt="" />Quitandas</a
+          >
+          <a href="paginas/massas.html"
+            ><img src="img/cat-espaguete.webp" width="92" height="92" alt="" />Massas</a
+          >
+          <a href="paginas/porcoes.html"
+            ><img src="img/cat-batata-frita.webp" width="92" height="92" alt="" />Porções</a
+          >
+          <a href="paginas/doces.html"
+            ><img src="img/cat-bolo-chocolate.webp" width="92" height="92" alt="" />Doces</a
+          >
+          <a href="paginas/acai.html"><img src="img/cat-acai.webp" width="92" height="92" alt="" />Açaí</a>
+          <a href="paginas/bebidas.html"
+            ><img src="img/cat-limonada.webp" width="92" height="92" alt="" />Bebidas</a
+          >
+          <a href="paginas/sorvetes.html"
+            ><img src="img/cat-sorvete.webp" width="92" height="92" alt="" />Sorvetes</a
+          >
+        </nav>
+      </section>
+      <section id="ofertas" data-trilho="Ofertas do dia"></section>
+      <aside class="cupom">
+        <div>
+          <h2>Primeiro pedido?</h2>
+          <p>Use <strong>PRIMEIRACOMPRA</strong> no carrinho para descontar até R$ 8 na simulação.</p>
+        </div>
+        <a class="botao secundario" href="paginas/ofertas.html">Escolher uma oferta</a>
+      </aside>
+      <section id="restaurantes" data-trilho="Restaurantes em destaque"></section>
+      <section id="popular" data-trilho="Favoritos da casa"></section>
+      <p class="nota">
+        Demonstração acadêmica. Valores, avaliações e prazos ilustrativos. Não há vínculo comercial com os
+        estabelecimentos.
+      </p>
+      <noscript>Ative o JavaScript para consultar o cardápio e usar a demonstração.</noscript>
+    </main>
+    <footer id="rodape"></footer>
+  </body>
 </html>

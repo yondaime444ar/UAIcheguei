@@ -376,3 +376,25 @@ form.filtros-gestao,
     text-underline-offset: 3px;
   }
 }
+
+/* Preserve a posição das seções seguintes enquanto o módulo lê os dados locais. */
+.metricas:empty {
+  min-height: calc(115px + 2 * var(--espaco));
+}
+#rotas:empty {
+  min-height: 21rem;
+}
+#andamento:empty {
+  min-height: 9rem;
+}
+@media (min-width: 680px) {
+  .metricas:empty {
+    min-height: calc(59px + 2 * var(--espaco));
+  }
+  #rotas:empty {
+    min-height: 13.5rem;
+  }
+  #andamento:empty {
+    min-height: 6rem;
+  }
+}

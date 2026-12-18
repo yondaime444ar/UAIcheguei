@@ -245,6 +245,28 @@ a.botao:active {
   }
 }
 
+/* Reserve o espaço do menu antes de iniciar os módulos. */
+#topo:empty {
+  min-height: 79px;
+}
+body:not(.compacto) #topo:empty {
+  min-height: 135px;
+}
+@media (max-width: 760px) {
+  #topo:empty {
+    min-height: 63px;
+  }
+  body:not(.compacto) #topo:empty {
+    min-height: 115px;
+  }
+}
+.vitrine [data-trilho]:empty {
+  min-height: 340px;
+}
+[data-seta] {
+  width: var(--tamanho-icone);
+  display: inline-block;
+}
 #topo {
   background: var(--superficie);
   position: sticky;
@@ -335,7 +357,9 @@ a.botao:active {
 .busca input:placeholder-shown + [data-apagar-busca] {
   display: none;
 }
+.escolha textarea::placeholder,
 .busca input::placeholder {
+  opacity: 1;
   color: var(--muted);
 }
 .acoes {
@@ -1325,4 +1349,19 @@ mark {
   .linha-titulo a {
     flex: none;
   }
+}
+
+@media (min-width: 761px) {
+  .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .categorias {
+    scrollbar-width: thin;
+  }
+}
+
+/* O rodapé fica abaixo da primeira tela enquanto a lista ou o pedido carrega. */
+body:not(.compacto) > main#conteudo {
+  min-height: calc(100svh - 135px);
 }

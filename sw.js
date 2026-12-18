@@ -1,7 +1,7 @@
 // Atualize a versão quando mudar a base offline. Cada instalação fica restrita ao escopo do Pages.
 const escopo = self.registration.scope;
 const prefixo = "uaicheguei:" + escopo + ":";
-const versao = prefixo + "v3";
+const versao = prefixo + "v4";
 const essenciais = [
     "index.html",
     "paginas/cliente.html",
@@ -17,6 +17,7 @@ const essenciais = [
     "img/logo-dark.svg",
     "img/serras.svg",
     "img/feijao-tropeiro.webp",
+    "img/card-feijao-tropeiro.webp",
     "vendor/dm-sans.woff2",
     "vendor/icones.js",
     "vendor/fuse.js",
