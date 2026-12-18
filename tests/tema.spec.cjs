@@ -163,3 +163,64 @@ test("a falha na criação do contexto de desenho não impede alternar o tema", 
   }
   await expect(page.locator(".uai-cart-empty")).toBeVisible();
 });
+
+// O DOM já está no tema de destino enquanto parte da tela ainda exibe o anterior.
+// Ler a captura detecta regressões de composição que data-tema sozinho não revela.
+async function amostrarTela(page) {
+  const foto = await page.screenshot();
+  return page.evaluate(async (png) => {
+    const img = new Image();
+    img.src = "data:image/png;base64," + png;
+    await img.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    const faixa = (y) => {
+      const pixels = ctx.getImageData(0, y, img.width, 44).data;
+      let claro = 0;
+      for (let i = 0; i < pixels.length; i += 4)
+        if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 440) claro++;
+      return (4 * claro) / pixels.length;
+    };
+    return { topo: faixa(8), barra: faixa(img.height - 56) };
+  }, foto.toString("base64"));
+}
+
+test("após rolar, a frente troca o topo antes da barra fixa nos dois sentidos", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(inicio);
+  await page.evaluate(() => window.scrollTo(0, 430));
+  await expect(botao(page)).toBeInViewport();
+  const inicioRelogio = new Date(2026, 5, 18, 12);
+  await page.clock.install({ time: inicioRelogio });
+  await page.clock.pauseAt(new Date(+inicioRelogio + 1000));
+  for (const destinoEscuro of [true, false]) {
+    const antes = await amostrarTela(page);
+    await botao(page).evaluate((b) => b.click());
+    await page.clock.runFor(720);
+    const meio = await amostrarTela(page);
+    expect(Math.abs(meio.barra - antes.barra)).toBeLessThan(0.05);
+    expect(destinoEscuro ? meio.topo : 1 - meio.topo).toBeLessThan(0.25);
+    await page.clock.fastForward(1600);
+    const depois = await amostrarTela(page);
+    expect(Math.abs(depois.barra - antes.barra)).toBeGreaterThan(0.6);
+    expect(await page.evaluate(() => scrollY)).toBe(430);
+  }
+  await conferirFim(page, ["brasa", "aurora"]);
+});
+
+test("voltar imediatamente do carrinho preserva a escolha sem repetir a transição", async ({ page }) => {
+  await page.goto(inicio);
+  await botao(page).click();
+  await page.goto(inicio + "paginas/carrinho.html");
+  await page.goBack();
+  await conferirTema(page, "dark");
+  await expect(page.locator(".tema-anterior, canvas[data-efeito-tema]")).toHaveCount(0);
+  // O navegador pode restaurar a página em memória ou criar um novo documento.
+  expect((await animacoes(page)).length).toBeLessThanOrEqual(1);
+  expect(await page.pageErrors()).toEqual([]);
+  await page.getByRole("searchbox").fill("tropeiro");
+  await expect(page.locator(".uai-search-results")).toContainText("Feijão-tropeiro");
+});

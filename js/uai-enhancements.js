@@ -1,3 +1,4 @@
+import { iniciarBusca } from "./busca.js";
 import { alternarTema, interromperTransicao } from "./transicao-tema.js";
 import {
     icone,
@@ -185,10 +186,7 @@ function conexao() {
 window.addEventListener("online", conexao);
 window.addEventListener("offline", conexao);
 conexao();
-if (!compacta) {
-    const { iniciarBusca } = await import("./busca.js");
-    iniciarBusca();
-}
+if (!compacta) iniciarBusca();
 
 document.addEventListener("focusin", (evento) => {
     const alvo = evento.target;
